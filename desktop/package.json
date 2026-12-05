@@ -1,0 +1,38 @@
+{
+  "name": "live-smart-dokandary",
+  "version": "1.0.0",
+  "description": "Live Smart Dokandary desktop app",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.livesmart.dokandary",
+    "productName": "Live Smart Dokandary",
+    "directories": {
+      "buildResources": "."
+    },
+    "files": [
+      "main.js",
+      "www/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "app-icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Live Smart Dokandary"
+    }
+  }
+}

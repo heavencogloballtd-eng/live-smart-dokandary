@@ -1,0 +1,8 @@
+{
+  "appId": "com.livesmart.dokandary",
+  "appName": "Live Smart Dokandary",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

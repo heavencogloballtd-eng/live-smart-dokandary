@@ -1,0 +1,1406 @@
+><!doctype html>
+<html lang="bn-BD">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#123b70"><meta name="application-name" content="Live Smart Dokandary">
+<title>Live Smart Dokandary</title>
+
+<style>
+:root{--sky:#65c8e8;--navy:#123b70;--grey:#eef1f4;--ink:#18324d;--white:#fff;--line:#d9e1e8;--green:#16834a;--red:#bd3341}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:var(--ink);font-family:system-ui,"Noto Sans Bengali",sans-serif}header{background:linear-gradient(120deg,var(--navy),#17639a);color:white;padding:18px 16px 15px;position:sticky;top:0;z-index:5;box-shadow:0 3px 12px #102b4a25}header h1{font-size:25px;margin:0;font-weight:800}header p{margin:4px 0 0;color:#d9eff8;font-size:13px}.wrap{max-width:1050px;margin:auto;padding:14px 14px 90px}.datebar{display:flex;justify-content:space-between;gap:8px;align-items:center;background:white;border:1px solid var(--line);border-radius:13px;padding:11px 13px;margin-bottom:13px;font-weight:700}.pill{background:#e4f6fc;color:var(--navy);padding:5px 9px;border-radius:20px;font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:14px;min-height:94px;box-shadow:0 2px 6px #18324d08}.stat small{color:#627487;font-weight:650}.stat strong{display:block;color:var(--navy);font-size:23px;margin-top:6px}.section{background:white;border:1px solid var(--line);border-radius:15px;padding:15px;margin:13px 0}.section h2{font-size:18px;color:var(--navy);margin:0 0 12px}.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile{border:1px solid #cfe5ef;background:#e9f7fc;color:var(--navy);padding:15px 10px;border-radius:13px;text-align:left;font-weight:750;font-size:15px;min-height:68px}.tile span{display:none}.nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:10}.nav button{border:0;background:transparent;color:#667789;font-size:11px;font-weight:700;padding:5px 7px}.nav button.active{color:var(--navy)}.nav b{display:block;font-size:19px;margin-bottom:1px}.page{display:none}.page.active{display:block}label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px;color:#41566b}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd6df;border-radius:10px;font:inherit;font-size:15px;background:#fff;color:#18324d}textarea{min-height:70px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.btn{border:0;border-radius:10px;background:var(--navy);color:white;padding:12px 15px;font:inherit;font-weight:750;margin-top:12px;cursor:pointer}.btn.secondary{background:#e5f4fa;color:var(--navy);border:1px solid #c8e7f2}.btn.danger{background:#fff0f0;color:var(--red);border:1px solid #f2caca}.btn.full{width:100%}.list{display:flex;flex-direction:column;gap:8px}.item{border:1px solid var(--line);border-radius:11px;padding:11px;background:#fff}.item strong{color:var(--navy)}.item small{display:block;color:#687b8d;margin-top:4px}.item .amount{float:right;font-weight:800;color:var(--navy)}.muted{color:#718294;font-size:12px}.hidden{display:none!important}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{color:var(--navy);background:#edf7fb}.notice{padding:11px;border-radius:10px;background:#fff7df;color:#775a12;font-size:13px;line-height:1.5}.good{color:var(--green)}.bad{color:var(--red)}.profile{background:#e7f6fb;border-radius:14px;padding:14px}.shop-photo-wrap{display:flex;justify-content:center;margin:8px 0 14px}.shop-photo{width:116px;height:116px;border-radius:50%;border:3px solid #cfe5ef;background:#eef7fb;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:42px;color:#789}.shop-photo img{width:100%;height:100%;object-fit:cover}.empty{text-align:center;color:#8292a1;padding:18px}.two{display:flex;gap:8px;flex-wrap:wrap}.two>*{flex:1}.small{font-size:12px}.printhead{display:none}button,input,select{touch-action:manipulation}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #65c8e855;outline-offset:2px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}.actions{grid-template-columns:repeat(3,1fr)}.wrap{padding-top:22px}.nav{position:static;max-width:1050px;margin:0 auto 10px;border:0;background:transparent;justify-content:flex-start;gap:8px;flex-wrap:wrap}.nav button{background:white;border:1px solid var(--line);border-radius:10px;padding:9px 14px}.nav b{display:inline;margin-right:5px}.page.active{min-height:60vh}}
+@media print{header,.nav,.no-print,.btn{display:none!important}body{background:white}.wrap{padding:0;max-width:none}.page{display:none!important}#page-reports{display:block!important}.section{border:0}.printhead{display:block;text-align:center}.tablewrap{overflow:visible}table{font-size:11px}th,td{white-space:normal}}
+
+.app-header{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;min-height:62px}
+.app-header h1{font-size:22px;letter-spacing:.1px}
+.menu-wrap{position:relative}
+.menu-trigger{width:34px;height:34px;border:1px solid #ffffff55;border-radius:9px;background:#ffffff18;color:#fff;font-size:25px;line-height:20px;cursor:pointer;padding:0}
+.menu-panel{position:absolute;right:0;top:42px;width:172px;background:#fff;border:1px solid #cbd8e3;border-radius:12px;box-shadow:0 10px 28px #102b4a30;padding:6px;z-index:30}
+.menu-panel button{display:block;width:100%;text-align:left;border:0;background:#fff;color:#18324d;padding:10px 11px;border-radius:8px;font:inherit;font-size:14px;font-weight:650}
+.menu-panel button:active,.menu-panel button:hover{background:#e9f7fc}
+.menu-panel .exit-item{color:#b42332;border-top:1px solid #edf0f3;margin-top:4px}
+.wrap{max-width:1180px;margin:14px auto;padding:12px 14px 28px;border:1px solid #d4dee7;border-radius:18px;background:#f8fafc;min-height:calc(100vh - 90px);box-shadow:0 5px 22px #18324d0b}
+.page{border:1px solid #d7e0e8;border-radius:15px;background:#fff;padding:3px 12px 12px;min-height:55vh}
+.page.active{display:block}
+.section{border:1px solid #d9e3eb;border-radius:13px;box-shadow:0 2px 8px #18324d07}
+body.compact .wrap{max-width:850px;padding:8px}
+body.compact .section{padding:10px;margin:8px 0}
+body.compact .stat{min-height:76px;padding:10px}
+body.compact .stat strong{font-size:19px}
+@media(min-width:700px){
+ .wrap{padding:18px 22px 30px}
+ .page{padding:8px 18px 18px}
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:699px){
+ .wrap{margin:8px;border-radius:14px;padding:8px 9px 18px;min-height:calc(100vh - 78px)}
+ .page{padding:2px 7px 9px}
+ .app-header h1{font-size:20px}
+}
+
+
+.auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px;background:#f4f7fa}
+.auth-card{width:min(100%,440px);background:#fff;border:2px solid #d4dee7;border-radius:18px;padding:22px;box-shadow:0 8px 28px #18324d12}
+.brand-mark{width:66px;height:66px;margin:0 auto 10px;border-radius:18px;background:linear-gradient(145deg,#65c8e8,#123b70);display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 5px 14px #123b7030}.auth-card h1{margin:0 0 18px;text-align:center;color:var(--navy);font-size:25px}
+.auth-card h2{margin:0 0 12px;color:var(--navy);font-size:19px}
+.auth-card .btn{margin-top:10px}.auth-card h2{margin-bottom:8px}.admin-panel{box-shadow:none}
+body.logged-out header,body.logged-out .wrap{display:none}
+body:not(.logged-out) .auth-screen{display:none}
+.password-wrap{position:relative;display:block;width:100%}
+.password-wrap input{padding-right:42px}
+.password-eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;background:transparent;color:#111;border-radius:6px;display:flex;align-items:center;justify-content:center;padding:2px;cursor:pointer}
+.password-eye svg{width:19px;height:19px;display:block;stroke:#111;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.password-eye:active{background:#e9f7fc}
+.admin-panel{margin-top:14px;padding:14px;border:1px solid #cfe0eb;border-radius:13px;background:#f7fbfd}
+.admin-panel h2{margin-bottom:8px}
+.admin-status{padding:10px;border-radius:9px;background:#e7f6fb;margin:10px 0;font-weight:700}
+.package-price{font-size:18px;font-weight:850;color:#123b70;text-align:center;padding:10px;background:#e9f7fc;border-radius:10px;margin:10px 0}
+.admin-avatar{width:116px;height:116px;border-radius:50%;margin:12px auto;background:#e8f6fb;border:3px solid #cfe5ef;display:flex;align-items:center;justify-content:center;font-size:58px;overflow:hidden;color:#123b70}
+.admin-avatar img{width:100%;height:100%;object-fit:cover}
+#authAdminProfile h3{color:#123b70;margin:18px 0 6px}
+#authPayment .item{line-height:1.8;overflow-wrap:anywhere}
+
+
+/* সহজ ব্যবহার: বড় টাচ বাটন, প্রতিটি বিভাগ আলাদা স্ক্রিন */
+#page-categories .actions{gap:16px}
+#page-categories .tile{
+ min-height:112px;padding:18px 14px;border:2px solid #cfe5ef;border-radius:18px;
+ display:flex;align-items:center;gap:12px;font-size:21px;line-height:1.35;
+ box-shadow:0 3px 9px #18324d0c;transition:transform .12s,background .12s
+}
+#page-categories .tile:active{transform:scale(.98);background:#dff3fb}
+#page-categories .tile::first-letter{font-size:31px}
+#page-categories .section h2{font-size:24px;margin-bottom:18px}
+#page-home .stat{min-height:105px;padding:16px;border-radius:17px}
+#page-home .stat small{font-size:15px}
+#page-home .stat strong{font-size:27px}
+.home-page-label{font-size:13px;font-weight:750;color:#64788b;letter-spacing:.2px;margin:5px 2px 8px;padding-left:2px}
+.cloud-sync-btn{margin:0 0 13px;min-height:52px;font-size:17px;border:1.5px solid #b9dce9;background:linear-gradient(110deg,#e9f8fc,#f4fbfd);box-shadow:0 2px 7px #123b7010}
+
+.home-next-card{margin:18px 0 8px;padding:24px 18px;border:2px solid #cfe5ef;border-radius:20px;background:linear-gradient(145deg,#fff,#eaf8fc);text-align:center;box-shadow:0 4px 14px #18324d0d}
+.home-next-icon{font-size:42px;margin-bottom:6px}
+.home-next-title{font-size:25px;font-weight:850;color:#123b70}
+.home-next-sub{font-size:16px;color:#5c7185;margin:8px 0 16px}
+.home-next-btn{width:100%;min-height:64px;border:0;border-radius:15px;background:linear-gradient(120deg,#123b70,#17639a);color:#fff;font:inherit;font-size:21px;font-weight:850;padding:12px 16px;box-shadow:0 4px 10px #123b7030}
+.home-next-btn span{font-size:25px;margin-left:8px}
+.page:not(#page-home){padding-top:12px}
+.page-backbar{display:flex;align-items:center;gap:12px;margin:5px 0 15px}
+.page-back-btn{
+ border:0;border-radius:13px;background:#e4f4fa;color:#123b70;
+ min-width:112px;min-height:48px;padding:10px 17px;font:inherit;
+ font-size:18px;font-weight:800;box-shadow:0 2px 7px #18324d12
+}
+.page-back-btn:active{background:#cfeaf5}
+.page-screen-title{font-size:22px!important;margin:0!important;color:#123b70}
+.calc-open-btn{margin-left:auto;flex:0 0 52px;width:52px;height:52px;border:1.5px solid #b9dce9;border-radius:14px;background:#e8f6fb;color:#123b70;font-size:27px;box-shadow:0 2px 7px #18324d12}
+.calc-modal{position:fixed;inset:0;z-index:9999;background:#071a2dcc;display:none;align-items:center;justify-content:center;padding:18px}
+.calc-modal.show{display:flex}.calc-box{width:min(100%,360px);background:#fff;border-radius:22px;padding:18px;box-shadow:0 16px 45px #0005}
+.calc-head{display:flex;align-items:center;justify-content:space-between;color:#123b70;font-size:22px;font-weight:850;margin-bottom:12px}
+.calc-close{border:0;background:#edf6fa;border-radius:10px;padding:7px 13px;font-size:22px;color:#123b70}
+.calc-display{width:100%;height:76px;border:1px solid #cbd9e2;border-radius:13px;background:#f5fafc;text-align:right;padding:12px;font-size:30px;color:#123b70;box-sizing:border-box;margin-bottom:12px;overflow:hidden}
+.calc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.calc-keys button{height:58px;border:0;border-radius:13px;background:#e8f4f9;color:#123b70;font-size:23px;font-weight:800}.calc-keys button.op{background:#d6ebf5}.calc-keys button.eq{background:#123b70;color:#fff}.calc-keys button.clear{background:#fdebed;color:#a72e3b}
+.page:not(#page-home) .section h2{font-size:21px}
+.page:not(#page-home) label{font-size:16px}
+.page:not(#page-home) input,.page:not(#page-home) select,.page:not(#page-home) textarea{font-size:17px;min-height:48px}
+.page:not(#page-home) .btn{font-size:17px;min-height:50px}
+.page:not(#page-home) .item{padding:14px;font-size:16px}
+.page:not(#page-home) .item small{font-size:14px}
+@media(max-width:699px){
+ #page-categories .actions{gap:13px}
+ #page-categories .tile{min-height:132px;padding:17px 13px;font-size:21px}
+ #page-home .stat{min-height:100px}
+ .home-next-card{padding:22px 14px}
+ .home-next-btn{min-height:68px;font-size:20px}
+ .page-back-btn{min-height:52px;font-size:18px}
+}
+
+
+/* Live Smart Dokandary brand on every screen; retain original large cards and controls */
+.header-brand{display:flex;align-items:center;gap:11px}
+.header-brand img{width:46px;height:46px;object-fit:cover;border-radius:12px;border:2px solid #ffffffaa;background:#fff}
+.header-brand h1{margin:0}
+.brand-mark{width:88px;height:88px;margin:0 auto 12px;border-radius:20px;overflow:hidden;background:#fff;border:2px solid #cfe5ef;box-shadow:0 5px 16px #123b7030}
+.brand-mark img{width:100%;height:100%;object-fit:cover;display:block}
+.page-brand{display:flex;align-items:center;gap:10px;padding:9px 10px;margin:4px 0 14px;border:1px solid #cfe5ef;border-radius:14px;background:linear-gradient(110deg,#f0fbff,#fff)}
+.page-brand img{width:48px;height:48px;object-fit:cover;border-radius:11px;border:1px solid #cfe5ef;background:#fff}
+.page-brand strong{display:block;color:#123b70;font-size:17px;font-weight:850}
+.page-brand small{display:block;color:#527087;font-size:12px;margin-top:2px}
+@media(max-width:699px){
+ .header-brand img{width:42px;height:42px}
+ .header-brand h1{font-size:19px}
+ .page-brand{padding:8px;margin-bottom:12px}
+ .page-brand img{width:44px;height:44px}
+}
+
+
+/* Home login return and Bengali date fields */
+.home-login-return{min-height:54px;font-size:18px;font-weight:850;margin:5px 0 14px;border:2px solid #b9dce9;background:linear-gradient(110deg,#e7f7fc,#f7fcfe)}
+.home-login-return:active{background:#d7eff8}
+.date-display-input{width:100%;direction:ltr;text-align:left;letter-spacing:.3px}
+
+
+/* Final home/login navigation and robust logo rendering */
+.home-login-return{display:block!important;min-height:54px!important;margin:0 0 14px!important;border:2px solid #b9dce9!important;background:linear-gradient(110deg,#e9f8fc,#fff)!important;color:#123b70!important;font-size:18px!important;font-weight:850!important;border-radius:14px!important;box-shadow:0 2px 8px #123b7012!important}
+.header-brand img,.page-brand img,.brand-mark img{display:block;object-fit:contain!important}
+.page-brand img{flex:0 0 48px}
+.header-brand h1{white-space:normal;overflow:visible;text-overflow:clip}
+.date-display-input{font-variant-numeric:normal}
+
+
+/* দোকানদার নিবন্ধনের সম্মতিপত্র ও শর্ট-নাম স্বাক্ষর */
+.admin-panel{border:1.5px solid #b9d8e8;background:linear-gradient(145deg,#f8fcff,#edf7fc);border-radius:18px;padding:18px;box-shadow:0 8px 22px #123b7010}
+.admin-panel h2{font-size:21px;color:#123b70;padding-bottom:10px;border-bottom:1px solid #d8e8f0}
+#authAdminLogin .btn.full{min-height:48px;font-size:16px}
+#authAdminLogin{border-top:4px solid #123b70}
+.agreement-box{border:1px solid #cbdde8;border-radius:12px;background:#f8fbfd;padding:12px;margin:14px 0;line-height:1.75;font-size:13px;color:#31485d}
+.agreement-box h3{margin:0 0 7px;color:#123b70;font-size:16px}
+.signature-area{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}
+.consent-check{display:flex;align-items:flex-start;gap:9px;font-size:13px;line-height:1.6;margin:12px 0}
+.consent-check input{width:19px;height:19px;flex:0 0 19px;margin:2px 0 0}
+
+</style>
+</head>
+<body>
+
+<section id="authScreen" class="auth-screen">
+ <div class="auth-card">
+  <div class="brand-mark" id="ownerAccessMark" title=""><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3MGQ3ZjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMjNiNzAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icGFwZXIiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlYWY4ZmQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjYmcpIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjIwIiByPSIxNTQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4xMiIvPgo8cGF0aCBkPSJNMTExIDIwNiAyNTYgOTFsMTQ1IDExNXYxNTdhMjIgMjIgMCAwIDEtMjIgMjJIMTMzYTIyIDIyIDAgMCAxLTIyLTIyWiIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNOTEgMjA3IDI1NiA3NmwxNjUgMTMxLTI0IDI5LTE0MS0xMTItMTQxIDExMloiIGZpbGw9IiNkZmY3ZmYiLz4KPHJlY3QgeD0iMTc3IiB5PSIyMTMiIHdpZHRoPSIxNTgiIGhlaWdodD0iMTUwIiByeD0iMTIiIGZpbGw9InVybCgjcGFwZXIpIiBzdHJva2U9IiMxMjNiNzAiIHN0cm9rZS13aWR0aD0iMTAiLz4KPHBhdGggZD0iTTIwMyAyNDloMTA1TTIwMyAyODJoMTA1TTIwMyAzMTVoNjgiIHN0cm9rZT0iIzY1YzhlOCIgc3Ryb2tlLXdpZHRoPSIxMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yNTYgMjE0djE0OSIgc3Ryb2tlPSIjMTIzYjcwIiBzdHJva2Utd2lkdGg9IjgiIG9wYWNpdHk9Ii4xOCIvPjxyZWN0IHg9IjIyNSIgeT0iMTY1IiB3aWR0aD0iNjIiIGhlaWdodD0iMzIiIHJ4PSIxMCIgZmlsbD0iIzEyM2I3MCIvPgo8dGV4dCB4PSIyNTYiIHk9IjQyNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDMiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmZmYiPkxTRDwvdGV4dD48cGF0aCBkPSJNMTEzIDQ1NWgyODYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii43NSIvPjwvc3ZnPg==" alt="Live Smart Dokandary লোগো"></div><h1>Live Smart Dokandary</h1>
+  <div id="authLogin">
+   <h2>দোকানদার লগইন</h2>
+   <div class="package-price">মাসিক প্যাকেজ: ৳ ১৯৯</div>
+   <label>মোবাইল নম্বর</label><input id="loginPhone" inputmode="numeric" placeholder="মোবাইল নম্বর">
+   <label>পাসওয়ার্ড</label><span class="password-wrap"><input id="loginPassword" type="password" inputmode="numeric" placeholder="কমপক্ষে ৬ সংখ্যা"><button type="button" class="password-eye" aria-label="পাসওয়ার্ড দেখুন বা লুকান" title="পাসওয়ার্ড দেখুন বা লুকান" onclick="togglePasswordVisibility('loginPassword',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.7"></circle></svg></button></span>
+   <button class="btn full" onclick="loginLocal()">লগইন</button>
+   <button class="btn secondary full" onclick="showAuth('signup')">নতুন দোকানদার অ্যাকাউন্ট খুলুন</button>
+   <button class="btn secondary full" onclick="showAuth('payment')">প্যাকেজ পেমেন্ট জমা দিন</button>
+   <button class="btn secondary full" onclick="forgotDealerPassword()">পাসওয়ার্ড ভুলে গেছেন?</button>
+
+  </div>
+  <div id="authSignup" class="hidden">
+   <h2>নতুন অ্যাকাউন্ট</h2>
+   <label>দোকানদারের নাম</label><input id="signupName" placeholder="আপনার নাম">
+   <label>মোবাইল নম্বর</label><input id="signupPhone" inputmode="numeric" placeholder="মোবাইল নম্বর">
+   <label>নতুন পাসওয়ার্ড</label><span class="password-wrap"><input id="signupPassword" type="password" inputmode="numeric" placeholder="কমপক্ষে ৬ সংখ্যা"><button type="button" class="password-eye" aria-label="পাসওয়ার্ড দেখুন বা লুকান" title="পাসওয়ার্ড দেখুন বা লুকান" onclick="togglePasswordVisibility('signupPassword',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.7"></circle></svg></button></span>
+   <label>পাসওয়ার্ড আবার লিখুন</label><span class="password-wrap"><input id="signupPassword2" type="password" inputmode="numeric" placeholder="পাসওয়ার্ড আবার লিখুন"><button type="button" class="password-eye" aria-label="পাসওয়ার্ড দেখুন বা লুকান" title="পাসওয়ার্ড দেখুন বা লুকান" onclick="togglePasswordVisibility('signupPassword2',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.7"></circle></svg></button></span>
+   <div class="agreement-box">
+    <h3>দোকানদার ও অ্যাপ ব্যবহারের সম্মতিপত্র</h3>
+    আমি নিশ্চিত করছি যে, Live Smart Dokandary অ্যাপটি নিজের দোকানের হিসাব সংরক্ষণ ও পরিচালনার জন্য ব্যবহার করব। প্রদত্ত তথ্য সঠিক রাখব, নিজের মোবাইল নম্বর ও পাসওয়ার্ড গোপন রাখব এবং অন্য কাউকে অ্যাকাউন্ট ব্যবহার করতে দেব না। অ্যাপের হিসাব ও তথ্যের সঠিক ব্যাকআপ/সংরক্ষণের দায়িত্ব সম্পর্কে অবগত আছি। মাসিক প্যাকেজের নির্ধারিত ফি পরিশোধ করব। নিয়ম ভঙ্গ বা বকেয়া থাকলে অ্যাপের প্রবেশাধিকার স্থগিত হতে পারে।
+    <div class="signature-area" style="grid-template-columns:1fr">
+     <label style="margin:0">দোকানদারের স্বাক্ষর (শর্ট নাম)</label>
+     <input id="signupShortName" maxlength="30" placeholder="নিজের শর্ট নাম লিখুন">
+    </div>
+    <div class="package-price" style="margin-top:14px;margin-bottom:16px">প্রথম ৭ দিন সম্পূর্ণ ফ্রি · এরপর মাসিক ৳১৯৯</div>
+    
+   </div>
+   <label class="consent-check"><input id="signupConsent" type="checkbox"><span>আমি উপরোক্ত শর্তাবলি পড়েছি, বুঝেছি এবং সম্মতি প্রদান করছি।</span></label>
+   
+   <button class="btn full" onclick="signupLocal()">সাইন আপ</button>
+   <button class="btn secondary full" onclick="showAuth('login')">লগইন পেজে ফিরুন</button>
+  </div>
+  <div id="authForgot" class="hidden">
+   <h2>নতুন পাসওয়ার্ড দিন</h2>
+   <label>আপনার অ্যাকাউন্টের মোবাইল নম্বর</label><input id="forgotPhone" inputmode="numeric" placeholder="মোবাইল নম্বর">
+   <label>নতুন পাসওয়ার্ড</label><span class="password-wrap"><input id="forgotNewPassword" type="password" inputmode="numeric" placeholder="কমপক্ষে ৬ সংখ্যা"><button type="button" class="password-eye" aria-label="পাসওয়ার্ড দেখুন বা লুকান" title="পাসওয়ার্ড দেখুন বা লুকান" onclick="togglePasswordVisibility('forgotNewPassword',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.7"></circle></svg></button></span>
+   <label>নতুন পাসওয়ার্ড আবার লিখুন</label><span class="password-wrap"><input id="forgotNewPassword2" type="password" inputmode="numeric" placeholder="পাসওয়ার্ড নিশ্চিত করুন"><button type="button" class="password-eye" aria-label="পাসওয়ার্ড দেখুন বা লুকান" title="পাসওয়ার্ড দেখুন বা লুকান" onclick="togglePasswordVisibility('forgotNewPassword2',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.7"></circle></svg></button></span>
+   <button class="btn full" onclick="resetForgotDealerPassword()">নতুন পাসওয়ার্ড চালু করুন</button>
+   <button class="btn secondary full" onclick="showAuth('login')">লগইন পেজে ফিরুন</button>
+  </div>
+  <div id="authChange" class="hidden">
+   <h2>পাসওয়ার্ড পরিবর্তন</h2>
+   <label>বর্তমান পাসওয়ার্ড</label><span class="password-wrap"><input id="oldPassword" type="password" inputmode="numeric"><button type="button" class="password-eye" aria-label="পাসওয়ার্ড দেখুন বা লুকান" title="পাসওয়ার্ড দেখুন বা লুকান" onclick="togglePasswordVisibility('oldPassword',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.7"></circle></svg></button></span>
+   <label>নতুন পাসওয়ার্ড</label><span class="password-wrap"><input id="newPassword" type="password" inputmode="numeric" placeholder="কমপক্ষে ৬ সংখ্যা"><button type="button" class="password-eye" aria-label="পাসওয়ার্ড দেখুন বা লুকান" title="পাসওয়ার্ড দেখুন বা লুকান" onclick="togglePasswordVisibility('newPassword',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.7"></circle></svg></button></span>
+   <label>নতুন পাসওয়ার্ড আবার লিখুন</label><span class="password-wrap"><input id="newPassword2" type="password" inputmode="numeric"><button type="button" class="password-eye" aria-label="পাসওয়ার্ড দেখুন বা লুকান" title="পাসওয়ার্ড দেখুন বা লুকান" onclick="togglePasswordVisibility('newPassword2',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.7"></circle></svg></button></span>
+   <button class="btn full" onclick="changeLocalPassword()">পাসওয়ার্ড পরিবর্তন করুন</button>
+   <button class="btn secondary full" onclick="showAuth('login')">লগইন পেজে ফিরুন</button>
+  </div>
+  <div id="authPayment" class="hidden">
+   <h2>মাসিক প্যাকেজ পেমেন্ট</h2>
+   <div class="package-price">মাসিক প্যাকেজ: ৳১৯৯ · ৩০ দিন</div>
+   <label>মোবাইল নম্বর</label><input id="payPhone" inputmode="numeric" placeholder="অ্যাকাউন্টের মোবাইল নম্বর">
+   <label>পাসওয়ার্ড</label><input id="payPassword" type="password" inputmode="numeric" placeholder="অ্যাকাউন্টের পাসওয়ার্ড">
+   <div id="paymentAdminInfo" class="item">অ্যাডমিনের পেমেন্ট তথ্য</div>
+   <label>পেমেন্ট মাধ্যম</label><select id="payMethod"><option value="বিকাশ">বিকাশ</option><option value="রকেট">রকেট</option><option value="ব্যাংক">ব্যাংক</option></select>
+   <label>যে নম্বর থেকে পাঠিয়েছেন</label><input id="paySender" inputmode="numeric" placeholder="প্রেরকের নম্বর">
+   <label>ট্রানজেকশন আইডি</label><input id="payTrx" placeholder="TrxID">
+   <button class="btn full" onclick="submitPackagePayment()">পেমেন্ট অনুমোদনের জন্য জমা দিন</button>
+   <button class="btn secondary full" onclick="showAuth('login')">লগইনে ফিরে যান</button>
+  </div>
+  <div id="authAdminSignup" class="hidden admin-panel">
+   <h2>নতুন অ্যাডমিন অ্যাকাউন্ট</h2>
+   <label>অ্যাডমিনের নাম</label><input id="adminSignupName" placeholder="অ্যাডমিনের নাম">
+   <label>মোবাইল নম্বর</label><input id="adminSignupPhone" inputmode="numeric" placeholder="মোবাইল নম্বর">
+   <label>নতুন পাসওয়ার্ড</label><span class="password-wrap"><input id="adminSignupPassword" type="password" inputmode="numeric" placeholder="কমপক্ষে ৬ সংখ্যা"><button type="button" class="password-eye" aria-label="পাসওয়ার্ড দেখুন বা লুকান" title="পাসওয়ার্ড দেখুন বা লুকান" onclick="togglePasswordVisibility('adminSignupPassword',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.7"></circle></svg></button></span>
+   <label>পাসওয়ার্ড আবার লিখুন</label><span class="password-wrap"><input id="adminSignupPassword2" type="password" inputmode="numeric" placeholder="পাসওয়ার্ড নিশ্চিত করুন"><button type="button" class="password-eye" aria-label="পাসওয়ার্ড দেখুন বা লুকান" title="পাসওয়ার্ড দেখুন বা লুকান" onclick="togglePasswordVisibility('adminSignupPassword2',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.7"></circle></svg></button></span>
+   <button class="btn full" onclick="adminSignup()">অ্যাডমিন অ্যাকাউন্ট তৈরি করুন</button>
+   <button class="btn secondary full" onclick="showAuth('adminLogin')">অ্যাডমিন লগইনে ফিরুন</button>
+  </div>
+  <div id="authAdminLogin" class="hidden admin-panel">
+   <h2>অ্যাডমিন লগইন</h2>
+   <label>অ্যাডমিন মোবাইল নম্বর</label><input id="adminLoginPhone" inputmode="numeric" placeholder="মোবাইল নম্বর">
+   <label>পাসওয়ার্ড</label><span class="password-wrap"><input id="adminLoginPassword" type="password" inputmode="numeric" placeholder="পাসওয়ার্ড"><button type="button" class="password-eye" aria-label="পাসওয়ার্ড দেখুন বা লুকান" title="পাসওয়ার্ড দেখুন বা লুকান" onclick="togglePasswordVisibility('adminLoginPassword',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.7"></circle></svg></button></span>
+   <button class="btn full" onclick="adminLogin()">অ্যাডমিন প্রবেশ</button>
+   <button class="btn secondary full" onclick="openAdminSignup()">নতুন অ্যাডমিন অ্যাকাউন্ট খুলুন</button>
+   <button class="btn secondary full" onclick="showAuth('login')">ফিরে যান</button>
+  </div>
+  <div id="authAdmin" class="hidden admin-panel">
+   <h2>অ্যাডমিন প্যানেল</h2>
+   <div class="package-price">মাসিক প্যাকেজ: ৳ ১৯৯</div>
+   <label for="adminDealerSelect">দোকানদারের অ্যাকাউন্ট নির্বাচন</label><select id="adminDealerSelect" onchange="selectAdminDealer(this.value)"><option value="">কোনো অ্যাকাউন্ট নেই</option></select><div id="adminAccountInfo" class="item">কোনো অ্যাকাউন্টের তথ্য নেই</div>
+   <div id="adminSubStatus" class="admin-status">সাবস্ক্রিপশন অবস্থা</div>
+   <details class="admin-product-tools" style="margin:12px 0;padding:12px;border:1px solid #c8dce8;border-radius:12px;background:#f5fbff">
+    <summary style="font-weight:800;cursor:pointer;padding:8px">প্রোডাক্ট ম্যানেজমেন্ট</summary>
+ <div class="section no-print" id="liveProductAdminPanel" style="display:none">
+  <h2>পণ্যের ক্যাটাগরি</h2>
+  <div class="row"><div><label>নতুন ক্যাটাগরি</label><input id="lpNewCategory" placeholder="ক্যাটাগরির নাম লিখুন"></div><div style="align-self:end"><button class="btn full" onclick="lpAddCategory()">＋ ক্যাটাগরি যোগ</button></div></div>
+  <div id="lpCategoryAdminList" class="list"></div>
+  <h2 style="margin-top:18px">নতুন পণ্য যোগ / পরিবর্তন</h2>
+  <input type="hidden" id="lpEditId">
+  <label>পণ্যের নাম</label><input id="lpName" placeholder="পণ্যের নাম লিখুন">
+  <label>ক্যাটাগরি</label><select id="lpCategory"></select>
+  <div class="row"><div><label>MRP দাম</label><input id="lpMrp" inputmode="decimal" placeholder="০"></div><div><label>TP / অর্ডার দাম</label><input id="lpPrice" inputmode="decimal" placeholder="০"></div></div>
+  <label>পণ্যের ছবি</label><input id="lpImageFile" type="file" accept="image/*">
+  <div id="lpImagePreview" class="lp-image-preview">ছবি নির্বাচন করুন</div>
+  <div class="row"><button class="btn full" onclick="lpSaveProduct()">💾 পণ্য সংরক্ষণ</button><button class="btn secondary full" onclick="lpResetForm()">নতুন করে লিখুন</button></div>
+  <div id="lpAdminList" class="list"></div>
+ </div>
+   </details>
+   <button class="btn full" onclick="adminEnterApp()">অ্যাপের হোমপেজে প্রবেশ করুন</button>
+   <button class="btn secondary full" onclick="adminResetDealerPassword()">নির্বাচিত দোকানদারের পাসওয়ার্ড রিসেট</button>
+   <button class="btn secondary full" onclick="showAdminProfile()">অ্যাডমিন প্রোফাইল ও পেমেন্ট তথ্য</button>
+   <button class="btn secondary full" onclick="showAdminSecurity()">পাসওয়ার্ড পরিবর্তন</button>
+   <button class="btn secondary full" onclick="adminLogout()">অ্যাডমিন লগ আউট</button>
+   <button class="btn secondary full" onclick="showAuth('login')">লগইন পেজে ফিরুন</button>
+  </div>
+  <div id="authAdminSecurity" class="hidden admin-panel">
+   <h2>অ্যাডমিন পাসওয়ার্ড পরিবর্তন</h2>
+   <label>বর্তমান পাসওয়ার্ড</label><span class="password-wrap"><input id="adminOldPassword" type="password" inputmode="numeric"><button type="button" class="password-eye" aria-label="পাসওয়ার্ড দেখুন বা লুকান" title="পাসওয়ার্ড দেখুন বা লুকান" onclick="togglePasswordVisibility('adminOldPassword',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.7"></circle></svg></button></span>
+   <label>নতুন পাসওয়ার্ড</label><span class="password-wrap"><input id="adminNewPassword" type="password" inputmode="numeric"><button type="button" class="password-eye" aria-label="পাসওয়ার্ড দেখুন বা লুকান" title="পাসওয়ার্ড দেখুন বা লুকান" onclick="togglePasswordVisibility('adminNewPassword',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.7"></circle></svg></button></span>
+   <label>নতুন পাসওয়ার্ড কনফার্ম</label><span class="password-wrap"><input id="adminNewPassword2" type="password" inputmode="numeric"><button type="button" class="password-eye" aria-label="পাসওয়ার্ড দেখুন বা লুকান" title="পাসওয়ার্ড দেখুন বা লুকান" onclick="togglePasswordVisibility('adminNewPassword2',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.7"></circle></svg></button></span>
+   <button class="btn full" onclick="saveAdminSecurity()">পরিবর্তন সংরক্ষণ</button>
+   <button class="btn secondary full" onclick="showAuth('admin')">অ্যাডমিন প্যানেলে ফিরুন</button>
+  </div>
+  <div id="authAdminProfile" class="hidden admin-panel">
+   <h2>অ্যাডমিন প্রোফাইল</h2><div class="admin-avatar" id="adminAvatarPreview">👩</div>
+   <label>প্রোফাইল ছবি</label><input id="adminPhotoFile" type="file" accept="image/*" onchange="previewAdminPhoto(event)">
+   <label>অ্যাডমিনের নাম</label><input id="adminNameInput" placeholder="অ্যাডমিনের নাম">
+   <h3>পেমেন্ট গ্রহণের তথ্য</h3>
+   <label>বিকাশ নম্বর</label><input id="adminBkash" inputmode="numeric" placeholder="বিকাশ নম্বর">
+   <label>রকেট নম্বর</label><input id="adminRocket" inputmode="numeric" placeholder="রকেট নম্বর">
+   <label>ব্যাংকের নাম</label><input id="adminBankName" placeholder="ব্যাংকের নাম">
+   <label>ব্যাংক অ্যাকাউন্টের নাম</label><input id="adminBankHolder" placeholder="অ্যাকাউন্টের নাম">
+   <label>ব্যাংক অ্যাকাউন্ট নম্বর</label><input id="adminBankAccount" inputmode="numeric" placeholder="ব্যাংক অ্যাকাউন্ট নম্বর">
+   <button class="btn full" onclick="saveAdminProfile()">প্রোফাইল ও পেমেন্ট তথ্য সংরক্ষণ</button>
+   <button class="btn secondary full" onclick="showAuth('admin')">অ্যাডমিন প্যানেলে ফিরুন</button>
+  </div>
+ </div>
+</section>
+
+<header class="app-header">
+ <div class="header-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3MGQ3ZjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMjNiNzAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icGFwZXIiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlYWY4ZmQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjYmcpIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjIwIiByPSIxNTQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4xMiIvPgo8cGF0aCBkPSJNMTExIDIwNiAyNTYgOTFsMTQ1IDExNXYxNTdhMjIgMjIgMCAwIDEtMjIgMjJIMTMzYTIyIDIyIDAgMCAxLTIyLTIyWiIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNOTEgMjA3IDI1NiA3NmwxNjUgMTMxLTI0IDI5LTE0MS0xMTItMTQxIDExMloiIGZpbGw9IiNkZmY3ZmYiLz4KPHJlY3QgeD0iMTc3IiB5PSIyMTMiIHdpZHRoPSIxNTgiIGhlaWdodD0iMTUwIiByeD0iMTIiIGZpbGw9InVybCgjcGFwZXIpIiBzdHJva2U9IiMxMjNiNzAiIHN0cm9rZS13aWR0aD0iMTAiLz4KPHBhdGggZD0iTTIwMyAyNDloMTA1TTIwMyAyODJoMTA1TTIwMyAzMTVoNjgiIHN0cm9rZT0iIzY1YzhlOCIgc3Ryb2tlLXdpZHRoPSIxMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yNTYgMjE0djE0OSIgc3Ryb2tlPSIjMTIzYjcwIiBzdHJva2Utd2lkdGg9IjgiIG9wYWNpdHk9Ii4xOCIvPjxyZWN0IHg9IjIyNSIgeT0iMTY1IiB3aWR0aD0iNjIiIGhlaWdodD0iMzIiIHJ4PSIxMCIgZmlsbD0iIzEyM2I3MCIvPgo8dGV4dCB4PSIyNTYiIHk9IjQyNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDMiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmZmYiPkxTRDwvdGV4dD48cGF0aCBkPSJNMTEzIDQ1NWgyODYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii43NSIvPjwvc3ZnPg==" alt="Live Smart Dokandary লোগো"><h1>Live Smart Dokandary</h1></div>
+ <div class="menu-wrap">
+  <button class="menu-trigger" id="menuTrigger" aria-label="মেনু" onclick="toggleMenu()">⋮</button>
+  <div class="menu-panel hidden" id="menuPanel">
+   <button onclick="setCompact(true)">ছোট করুন</button>
+   <button onclick="setCompact(false)">বড় করুন</button>
+   <button onclick="toggleFullscreen()">ফুলস্ক্রিন</button>
+   <button onclick="goBack()">পেছনে যান</button>
+   <button onclick="go('home');closeMenu()">হোম</button>
+   <button id="adminMenuItem" style="display:none" onclick="openAdminPanel()">অ্যাডমিন প্যানেলে ফিরুন</button>
+   <button onclick="showPasswordChange()">পাসওয়ার্ড পরিবর্তন</button>
+   <button onclick="logout()">লগ আউট</button>
+   <button class="exit-item" onclick="exitApp()">এক্সিট</button>
+  </div>
+ </div>
+</header>
+<div class="wrap">
+<section id="page-home" class="page active">
+ <div class="page-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3MGQ3ZjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMjNiNzAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icGFwZXIiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlYWY4ZmQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjYmcpIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjIwIiByPSIxNTQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4xMiIvPgo8cGF0aCBkPSJNMTExIDIwNiAyNTYgOTFsMTQ1IDExNXYxNTdhMjIgMjIgMCAwIDEtMjIgMjJIMTMzYTIyIDIyIDAgMCAxLTIyLTIyWiIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNOTEgMjA3IDI1NiA3NmwxNjUgMTMxLTI0IDI5LTE0MS0xMTItMTQxIDExMloiIGZpbGw9IiNkZmY3ZmYiLz4KPHJlY3QgeD0iMTc3IiB5PSIyMTMiIHdpZHRoPSIxNTgiIGhlaWdodD0iMTUwIiByeD0iMTIiIGZpbGw9InVybCgjcGFwZXIpIiBzdHJva2U9IiMxMjNiNzAiIHN0cm9rZS13aWR0aD0iMTAiLz4KPHBhdGggZD0iTTIwMyAyNDloMTA1TTIwMyAyODJoMTA1TTIwMyAzMTVoNjgiIHN0cm9rZT0iIzY1YzhlOCIgc3Ryb2tlLXdpZHRoPSIxMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yNTYgMjE0djE0OSIgc3Ryb2tlPSIjMTIzYjcwIiBzdHJva2Utd2lkdGg9IjgiIG9wYWNpdHk9Ii4xOCIvPjxyZWN0IHg9IjIyNSIgeT0iMTY1IiB3aWR0aD0iNjIiIGhlaWdodD0iMzIiIHJ4PSIxMCIgZmlsbD0iIzEyM2I3MCIvPgo8dGV4dCB4PSIyNTYiIHk9IjQyNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDMiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmZmYiPkxTRDwvdGV4dD48cGF0aCBkPSJNMTEzIDQ1NWgyODYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii43NSIvPjwvc3ZnPg==" alt="Live Smart Dokandary লোগো"><div><strong>Live Smart Dokandary</strong><small>দোকানের হিসাব এখন আরও সহজ</small></div></div>
+ <div class="home-page-label">ড্যাশবোর্ড</div>
+ <button class="btn secondary full home-login-return" type="button" onclick="logout()">← লগইনে ফিরে যান</button>
+ <button class="btn secondary full cloud-sync-btn" type="button" onclick="cloudSyncLater()">☁️ পুরোনো হিসাব ক্লাউডে সিঙ্ক</button>
+ <div class="datebar"><span id="todayText">আজকের হিসাব</span><span class="pill" id="dayState">চলমান হিসাব</span></div>
+ <div class="grid" id="dashboardStats"></div>
+ <button class="home-next-card" type="button" onclick="go('liveOrders')" style="width:100%;text-align:left;border:1px solid #b9dce9;cursor:pointer">
+  <div class="home-next-icon">🧾</div><div class="home-next-title">Live Products অর্ডার ড্যাশবোর্ড</div>
+  <div class="home-next-sub"><span id="dashLiveOrderCount">০</span>টি সংরক্ষিত অর্ডার</div>
+  <span class="home-next-btn">অর্ডারগুলো দেখুন <span>➜</span></span>
+ </button>
+ <button class="home-next-card staff-dashboard-card" type="button" onclick="go('staffSalary')" style="width:100%;text-align:left;border:1px solid #b9dce9;cursor:pointer">
+  <div class="home-next-icon">💵</div><div class="home-next-title">কর্মচারীদের বেতন</div>
+  <div class="staff-dashboard-values"><span>মাসিক মোট বেতন <strong id="dashStaffSalary">৳ ০</strong></span><span>এই মাসে পরিশোধ <strong id="dashStaffPaid">৳ ০</strong></span><span>বাকি <strong id="dashStaffDue">৳ ০</strong></span></div>
+  <span class="home-next-btn">বেতন হিসাব খুলুন <span>➜</span></span>
+ </button>
+ <div class="home-next-card">
+  <div class="home-next-icon">📒</div>
+  <div class="home-next-title">হিসাবের বিভাগ</div>
+  <button class="home-next-btn" onclick="go('categories')">হিসাবের বিভাগে যান <span>➜</span></button>
+ </div>
+</section>
+
+<section id="page-categories" class="page">
+ <div class="page-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3MGQ3ZjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMjNiNzAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icGFwZXIiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlYWY4ZmQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjYmcpIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjIwIiByPSIxNTQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4xMiIvPgo8cGF0aCBkPSJNMTExIDIwNiAyNTYgOTFsMTQ1IDExNXYxNTdhMjIgMjIgMCAwIDEtMjIgMjJIMTMzYTIyIDIyIDAgMCAxLTIyLTIyWiIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNOTEgMjA3IDI1NiA3NmwxNjUgMTMxLTI0IDI5LTE0MS0xMTItMTQxIDExMloiIGZpbGw9IiNkZmY3ZmYiLz4KPHJlY3QgeD0iMTc3IiB5PSIyMTMiIHdpZHRoPSIxNTgiIGhlaWdodD0iMTUwIiByeD0iMTIiIGZpbGw9InVybCgjcGFwZXIpIiBzdHJva2U9IiMxMjNiNzAiIHN0cm9rZS13aWR0aD0iMTAiLz4KPHBhdGggZD0iTTIwMyAyNDloMTA1TTIwMyAyODJoMTA1TTIwMyAzMTVoNjgiIHN0cm9rZT0iIzY1YzhlOCIgc3Ryb2tlLXdpZHRoPSIxMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yNTYgMjE0djE0OSIgc3Ryb2tlPSIjMTIzYjcwIiBzdHJva2Utd2lkdGg9IjgiIG9wYWNpdHk9Ii4xOCIvPjxyZWN0IHg9IjIyNSIgeT0iMTY1IiB3aWR0aD0iNjIiIGhlaWdodD0iMzIiIHJ4PSIxMCIgZmlsbD0iIzEyM2I3MCIvPgo8dGV4dCB4PSIyNTYiIHk9IjQyNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDMiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmZmYiPkxTRDwvdGV4dD48cGF0aCBkPSJNMTEzIDQ1NWgyODYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii43NSIvPjwvc3ZnPg==" alt="Live Smart Dokandary লোগো"><div><strong>Live Smart Dokandary</strong><small>দোকানের হিসাব এখন আরও সহজ</small></div></div>
+ <div class="page-backbar"><button class="page-back-btn" type="button" onclick="go('home')">← হোমে ফিরুন</button><h2 class="page-screen-title">হিসাবের বিভাগ</h2><button class="calc-open-btn" type="button" onclick="openCalculator()" aria-label="ক্যালকুলেটর" title="ক্যালকুলেটর">▦</button></div>
+ <div class="section"><div class="actions">
+  <button class="tile" onclick="go('daily')">📅 দৈনিক হিসাব</button>
+  <button class="tile" onclick="go('products')">📦 পণ্য ও স্টক</button>
+  <button class="tile" onclick="go('sales')">🛒 বিক্রি</button>
+  <button class="tile" onclick="go('customers')">👥 কাস্টমারের খাতা</button>
+  <button class="tile" onclick="go('companies')">🏢 কোম্পানের খাতা</button>
+  <button class="tile" onclick="go('expenses')">💸 খরচের খাতা</button>
+  <button class="tile" onclick="go('rent')">🏬 দোকান ভাড়া</button>
+  <button class="tile" onclick="go('reports')">📄 রিপোর্ট ও PDF</button>
+  <button class="tile" onclick="go('dealerCash')">💰দোকানের ক্যাশ হিসাব</button>
+  <button class="tile" onclick="go('staffSalary')">👥 কর্মচারীদের বেতন</button>
+  <button class="tile" onclick="go('liveProductsOrder')">🛍️ দোকানদার Live Products অর্ডার</button>
+  <button class="tile" onclick="go('profile')">👤 আমার প্রোফাইল</button>
+ </div></div>
+</section>
+
+<section id="page-staffSalary" class="page">
+ <div class="page-brand"><div style="font-size:32px">💵</div><div><strong>কর্মচারীদের বেতন</strong><small>মাসিক বেতন ও পরিশোধের হিসাব</small></div></div>
+ <div class="page-backbar"><button class="page-back-btn" type="button" onclick="go('categories')">← হিসাব বিভাগ</button><h2 class="page-screen-title">কর্মচারীদের বেতন</h2><button class="calc-open-btn" type="button" onclick="openCalculator()" aria-label="ক্যালকুলেটর" title="ক্যালকুলেটর">▦</button></div>
+ <div class="section no-print">
+  <h2>নতুন কর্মচারী যোগ করুন</h2>
+  <div class="row"><div><label>কর্মচারীর নাম</label><input id="staffNewName" placeholder="নাম লিখুন"></div><div><label>পদবি</label><input id="staffNewRole" placeholder="পদবি"></div></div>
+  <div class="row"><div><label>মাসিক বেতন (টাকা)</label><input id="staffNewSalary" inputmode="decimal" placeholder="মাসিক বেতন"></div><div style="align-self:end"><button class="btn full" onclick="staffAdd()">＋ কর্মচারী যোগ</button></div></div>
+  <div id="staffEmployeeList" class="list"></div>
+ </div>
+ <div class="section no-print">
+  <h2>বেতন পরিশোধ</h2>
+  <label>হিসাবের মাস</label><input id="staffMonth" type="month" onchange="staffRender()">
+  <div class="staff-tools"><button class="btn secondary" onclick="staffZoom(-0.1)">− ছোট</button><button class="btn secondary" onclick="staffZoom(0.1)">＋ বড়</button><button class="btn secondary" onclick="staffZoom(0)">↺ স্বাভাবিক</button><button class="btn secondary" onclick="staffSave()">💾 সেভ</button><button class="btn" onclick="staffPrint()">🖨 A4 প্রিন্ট / PDF</button></div>
+ </div>
+ <div class="staff-viewport"><div class="staff-paper" id="staffPaper">
+  <div class="staff-print-head"><h2>কর্মচারীদের মাসিক বেতন হিসাব</h2><div>মাস: <span id="staffPrintMonth"></span></div><div id="staffPrintShop"></div></div>
+  <div class="staff-summary"><div><small>মোট কর্মচারী</small><strong id="staffCount">০</strong></div><div><small>মোট মাসিক বেতন</small><strong id="staffPayable">৳ ০</strong></div><div><small>মোট পরিশোধ</small><strong id="staffPaid">৳ ০</strong></div><div><small>বাকি পরিশোধ</small><strong id="staffDue">৳ ০</strong></div></div>
+  <div class="tablewrap"><table class="staff-table"><thead><tr><th>নং</th><th>কর্মচারীর নাম</th><th>পদবি</th><th>মাসিক বেতন</th><th>পরিশোধ</th><th>বাকি</th><th class="no-print">টাকা জমা</th><th class="no-print">বাদ</th></tr></thead><tbody id="staffRows"></tbody><tfoot><tr><th colspan="3">সর্বমোট</th><th id="staffTotalSalary">৳ ০</th><th id="staffTotalPaid">৳ ০</th><th id="staffTotalDue">৳ ০</th><th class="no-print" colspan="2"></th></tr></tfoot></table></div>
+  <div class="staff-sign"><span>প্রস্তুতকারীর স্বাক্ষর</span><span>দোকানদারের স্বাক্ষর</span></div>
+ </div></div>
+ <div class="section no-print"><h2>বেতন পরিশোধের ইতিহাস</h2><div id="staffPaymentHistory" class="list"></div></div>
+</section>
+<style>
+#page-staffSalary .staff-tools{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+#page-staffSalary .staff-viewport{overflow:auto;padding:8px 2px}
+#page-staffSalary .staff-paper{--staff-zoom:1;background:#fff;border:1px solid #d5e0e8;border-radius:12px;padding:14px;min-width:680px;transform:scale(var(--staff-zoom));transform-origin:top left;width:calc(100% / var(--staff-zoom));color:#172b3d}
+#page-staffSalary .staff-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}
+#page-staffSalary .staff-summary>div{background:#edf7fb;border:1px solid #d3e8f0;border-radius:8px;padding:8px}
+#page-staffSalary .staff-summary small{display:block;font-size:10px;color:#526b80}
+#page-staffSalary .staff-summary strong{display:block;font-size:15px;color:#123b70;margin-top:3px}
+#page-staffSalary .staff-table{width:100%;border-collapse:collapse;font-size:11px}
+#page-staffSalary .staff-table th,#page-staffSalary .staff-table td{border:1px solid #9eacb8;padding:5px 4px;text-align:center;white-space:nowrap}
+#page-staffSalary .staff-table th{background:#eaf5fa;color:#123b70}
+#page-staffSalary .staff-table input{width:74px;min-width:0;padding:5px 3px;text-align:center;font-size:11px;border:1px solid #ccd7df;border-radius:5px}
+#page-staffSalary .staff-delete{border:0;border-radius:5px;background:#ffe7e7;color:#a11;padding:4px 9px;font-size:16px}
+#page-staffSalary .staff-pay-btn{padding:5px 8px;font-size:11px;white-space:nowrap}
+#page-staffSalary .staff-sign{display:flex;justify-content:space-between;margin:35px 12px 10px;font-size:11px}
+.staff-dashboard-card .staff-dashboard-values{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.staff-dashboard-card .staff-dashboard-values span{background:#eef8fc;border-radius:8px;padding:7px 9px;font-size:12px}
+.staff-dashboard-card .staff-dashboard-values strong{display:block;color:#123b70;font-size:14px}
+@media print{body.staff-printing *{visibility:hidden!important}body.staff-printing #page-staffSalary,body.staff-printing #page-staffSalary *{visibility:visible!important}body.staff-printing #page-staffSalary{position:absolute;left:0;top:0;width:100%;display:block!important}body.staff-printing #page-staffSalary .no-print{display:none!important}body.staff-printing #page-staffSalary .staff-viewport{overflow:visible;padding:0}body.staff-printing #page-staffSalary .staff-paper{transform:none!important;width:100%!important;min-width:0!important;border:0;box-shadow:none;padding:4mm}body.staff-printing #page-staffSalary .staff-table{font-size:9px}body.staff-printing #page-staffSalary .staff-table th,body.staff-printing #page-staffSalary .staff-table td{padding:3px 2px}}
+</style>
+
+<div class="calc-modal" id="calculatorModal" onclick="if(event.target===this)closeCalculator()">
+ <div class="calc-box" role="dialog" aria-modal="true" aria-label="ক্যালকুলেটর">
+  <div class="calc-head"><span>ক্যালকুলেটর</span><button class="calc-close" type="button" onclick="closeCalculator()">×</button></div>
+  <div class="calc-display" id="calcDisplay">০</div>
+  <div class="calc-keys">
+   <button class="clear" onclick="calcClear()">AC</button><button onclick="calcBack()">⌫</button><button class="op" onclick="calcOperator('%')">%</button><button class="op" onclick="calcOperator('/')">÷</button>
+   <button onclick="calcDigit('7')">৭</button><button onclick="calcDigit('8')">৮</button><button onclick="calcDigit('9')">৯</button><button class="op" onclick="calcOperator('*')">×</button>
+   <button onclick="calcDigit('4')">৪</button><button onclick="calcDigit('5')">৫</button><button onclick="calcDigit('6')">৬</button><button class="op" onclick="calcOperator('-')">−</button>
+   <button onclick="calcDigit('1')">১</button><button onclick="calcDigit('2')">২</button><button onclick="calcDigit('3')">৩</button><button class="op" onclick="calcOperator('+')">+</button>
+   <button onclick="calcDigit('0')">০</button><button onclick="calcDigit('.')">.</button><button onclick="calcSign()">±</button><button class="eq" onclick="calcEquals()">=</button>
+  </div>
+ </div>
+</div>
+
+<section id="page-daily" class="page">
+ <div class="page-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3MGQ3ZjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMjNiNzAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icGFwZXIiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlYWY4ZmQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjYmcpIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjIwIiByPSIxNTQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4xMiIvPgo8cGF0aCBkPSJNMTExIDIwNiAyNTYgOTFsMTQ1IDExNXYxNTdhMjIgMjIgMCAwIDEtMjIgMjJIMTMzYTIyIDIyIDAgMCAxLTIyLTIyWiIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNOTEgMjA3IDI1NiA3NmwxNjUgMTMxLTI0IDI5LTE0MS0xMTItMTQxIDExMloiIGZpbGw9IiNkZmY3ZmYiLz4KPHJlY3QgeD0iMTc3IiB5PSIyMTMiIHdpZHRoPSIxNTgiIGhlaWdodD0iMTUwIiByeD0iMTIiIGZpbGw9InVybCgjcGFwZXIpIiBzdHJva2U9IiMxMjNiNzAiIHN0cm9rZS13aWR0aD0iMTAiLz4KPHBhdGggZD0iTTIwMyAyNDloMTA1TTIwMyAyODJoMTA1TTIwMyAzMTVoNjgiIHN0cm9rZT0iIzY1YzhlOCIgc3Ryb2tlLXdpZHRoPSIxMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yNTYgMjE0djE0OSIgc3Ryb2tlPSIjMTIzYjcwIiBzdHJva2Utd2lkdGg9IjgiIG9wYWNpdHk9Ii4xOCIvPjxyZWN0IHg9IjIyNSIgeT0iMTY1IiB3aWR0aD0iNjIiIGhlaWdodD0iMzIiIHJ4PSIxMCIgZmlsbD0iIzEyM2I3MCIvPgo8dGV4dCB4PSIyNTYiIHk9IjQyNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDMiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmZmYiPkxTRDwvdGV4dD48cGF0aCBkPSJNMTEzIDQ1NWgyODYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii43NSIvPjwvc3ZnPg==" alt="Live Smart Dokandary লোগো"><div><strong>Live Smart Dokandary</strong><small>দোকানের হিসাব এখন আরও সহজ</small></div></div>
+ <div class="section"><h2>দৈনিক হিসাব</h2><div class="row"><div><label>তারিখ</label><input id="dailyDate" type="date"></div><div><label>দিনের অবস্থা</label><input id="dailyStatus" disabled value="চলমান"></div></div>
+ <div id="dailySummary" class="grid" style="margin-top:12px"></div>
+ <button class="btn full" onclick="closeDay()">আজকের হিসাব বন্ধ ও PDF তৈরি</button>
+ </div>
+ <div class="section"><h2>এই দিনের লেনদেন</h2><div id="todayTransactions" class="list"></div></div>
+ <div class="section"><h2>আগের দিনের সংরক্ষিত পেজ</h2><div id="dailyPageHistory" class="list"></div></div>
+</section>
+
+<section id="page-products" class="page">
+ <div class="page-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3MGQ3ZjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMjNiNzAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icGFwZXIiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlYWY4ZmQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjYmcpIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjIwIiByPSIxNTQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4xMiIvPgo8cGF0aCBkPSJNMTExIDIwNiAyNTYgOTFsMTQ1IDExNXYxNTdhMjIgMjIgMCAwIDEtMjIgMjJIMTMzYTIyIDIyIDAgMCAxLTIyLTIyWiIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNOTEgMjA3IDI1NiA3NmwxNjUgMTMxLTI0IDI5LTE0MS0xMTItMTQxIDExMloiIGZpbGw9IiNkZmY3ZmYiLz4KPHJlY3QgeD0iMTc3IiB5PSIyMTMiIHdpZHRoPSIxNTgiIGhlaWdodD0iMTUwIiByeD0iMTIiIGZpbGw9InVybCgjcGFwZXIpIiBzdHJva2U9IiMxMjNiNzAiIHN0cm9rZS13aWR0aD0iMTAiLz4KPHBhdGggZD0iTTIwMyAyNDloMTA1TTIwMyAyODJoMTA1TTIwMyAzMTVoNjgiIHN0cm9rZT0iIzY1YzhlOCIgc3Ryb2tlLXdpZHRoPSIxMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yNTYgMjE0djE0OSIgc3Ryb2tlPSIjMTIzYjcwIiBzdHJva2Utd2lkdGg9IjgiIG9wYWNpdHk9Ii4xOCIvPjxyZWN0IHg9IjIyNSIgeT0iMTY1IiB3aWR0aD0iNjIiIGhlaWdodD0iMzIiIHJ4PSIxMCIgZmlsbD0iIzEyM2I3MCIvPgo8dGV4dCB4PSIyNTYiIHk9IjQyNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDMiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmZmYiPkxTRDwvdGV4dD48cGF0aCBkPSJNMTEzIDQ1NWgyODYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii43NSIvPjwvc3ZnPg==" alt="Live Smart Dokandary লোগো"><div><strong>Live Smart Dokandary</strong><small>দোকানের হিসাব এখন আরও সহজ</small></div></div>
+ <div class="section"><h2>নতুন পণ্য যোগ</h2>
+ <label>পণ্যের নাম</label><input id="prodName" placeholder="পণ্যের নাম">
+ <div class="row"><div><label>ক্রয়মূল্য (প্রতি একক)</label><input id="prodCost" inputmode="decimal" placeholder="০"></div><div><label>বিক্রয়মূল্য (প্রতি একক)</label><input id="prodPrice" inputmode="decimal" placeholder="০"></div></div>
+ <div class="row"><div><label>প্রারম্ভিক স্টক</label><input id="prodStock" inputmode="decimal" placeholder="০"></div><div><label>একক</label><select id="prodUnit"><option>পিস</option><option>কার্টন</option><option>বস্তা</option><option>বক্স</option><option>প্যাকেট</option><option>কেজি</option><option>লিটার</option><option>অন্যান্য</option></select></div></div>
+ <div class="row"><div><label>আগের পণ্য হলে নির্বাচন</label><select id="prodExisting" onchange="loadExistingProduct()"><option value="">নতুন পণ্য</option></select></div><div><label>প্রাথমিক ক্রয়ের পরিশোধ</label><input id="prodPaid" inputmode="decimal" placeholder="০"></div></div>
+ <div class="row"><div><label>কেনার উৎস / কোম্পানি</label><input id="prodSource" placeholder="কোম্পানি বা বাজারের নাম"></div><div></div></div>
+ <button class="btn full" onclick="addProduct()">সংরক্ষণ</button></div>
+ <div class="section"><h2>পণ্যের তালিকা ও স্টক</h2><div id="productList" class="list"></div></div>
+
+  <div class="section"><h2>ক্রয়ের ইতিহাস</h2><div id="purchaseList" class="list"></div></div>
+</section>
+
+<section id="page-sales" class="page">
+ <div class="page-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3MGQ3ZjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMjNiNzAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icGFwZXIiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlYWY4ZmQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjYmcpIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjIwIiByPSIxNTQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4xMiIvPgo8cGF0aCBkPSJNMTExIDIwNiAyNTYgOTFsMTQ1IDExNXYxNTdhMjIgMjIgMCAwIDEtMjIgMjJIMTMzYTIyIDIyIDAgMCAxLTIyLTIyWiIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNOTEgMjA3IDI1NiA3NmwxNjUgMTMxLTI0IDI5LTE0MS0xMTItMTQxIDExMloiIGZpbGw9IiNkZmY3ZmYiLz4KPHJlY3QgeD0iMTc3IiB5PSIyMTMiIHdpZHRoPSIxNTgiIGhlaWdodD0iMTUwIiByeD0iMTIiIGZpbGw9InVybCgjcGFwZXIpIiBzdHJva2U9IiMxMjNiNzAiIHN0cm9rZS13aWR0aD0iMTAiLz4KPHBhdGggZD0iTTIwMyAyNDloMTA1TTIwMyAyODJoMTA1TTIwMyAzMTVoNjgiIHN0cm9rZT0iIzY1YzhlOCIgc3Ryb2tlLXdpZHRoPSIxMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yNTYgMjE0djE0OSIgc3Ryb2tlPSIjMTIzYjcwIiBzdHJva2Utd2lkdGg9IjgiIG9wYWNpdHk9Ii4xOCIvPjxyZWN0IHg9IjIyNSIgeT0iMTY1IiB3aWR0aD0iNjIiIGhlaWdodD0iMzIiIHJ4PSIxMCIgZmlsbD0iIzEyM2I3MCIvPgo8dGV4dCB4PSIyNTYiIHk9IjQyNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDMiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmZmYiPkxTRDwvdGV4dD48cGF0aCBkPSJNMTEzIDQ1NWgyODYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii43NSIvPjwvc3ZnPg==" alt="Live Smart Dokandary লোগো"><div><strong>Live Smart Dokandary</strong><small>দোকানের হিসাব এখন আরও সহজ</small></div></div>
+ <div class="section"><h2>পণ্য বিক্রি</h2><label>পণ্য</label><select id="saleProduct"></select>
+ <div class="row"><div><label>পরিমাণ</label><input id="saleQty" inputmode="decimal" placeholder="০"></div><div><label>প্রতি এককের বিক্রয়মূল্য</label><input id="salePrice" inputmode="decimal" placeholder="০"></div></div>
+ <label>কাস্টমারের নাম (বাকি হলে)</label><input id="saleCustomer" placeholder="কাস্টমারের নাম">
+ <div class="row"><div><label>নগদ / তাৎক্ষণিক পেমেন্ট</label><input id="salePaid" inputmode="decimal" placeholder="০"></div><div><label>পেমেন্ট মাধ্যম</label><select id="saleMethod"><option>নগদ</option><option>বিকাশ</option><option>রকেট</option><option>ব্যাংক</option></select></div></div>
+ <button class="btn full" onclick="addSale()">বিক্রি সংরক্ষণ</button></div>
+ <div class="section"><h2>বিক্রির ইতিহাস</h2><div id="salesList" class="list"></div></div>
+</section>
+
+<section id="page-customers" class="page">
+ <div class="page-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3MGQ3ZjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMjNiNzAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icGFwZXIiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlYWY4ZmQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjYmcpIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjIwIiByPSIxNTQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4xMiIvPgo8cGF0aCBkPSJNMTExIDIwNiAyNTYgOTFsMTQ1IDExNXYxNTdhMjIgMjIgMCAwIDEtMjIgMjJIMTMzYTIyIDIyIDAgMCAxLTIyLTIyWiIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNOTEgMjA3IDI1NiA3NmwxNjUgMTMxLTI0IDI5LTE0MS0xMTItMTQxIDExMloiIGZpbGw9IiNkZmY3ZmYiLz4KPHJlY3QgeD0iMTc3IiB5PSIyMTMiIHdpZHRoPSIxNTgiIGhlaWdodD0iMTUwIiByeD0iMTIiIGZpbGw9InVybCgjcGFwZXIpIiBzdHJva2U9IiMxMjNiNzAiIHN0cm9rZS13aWR0aD0iMTAiLz4KPHBhdGggZD0iTTIwMyAyNDloMTA1TTIwMyAyODJoMTA1TTIwMyAzMTVoNjgiIHN0cm9rZT0iIzY1YzhlOCIgc3Ryb2tlLXdpZHRoPSIxMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yNTYgMjE0djE0OSIgc3Ryb2tlPSIjMTIzYjcwIiBzdHJva2Utd2lkdGg9IjgiIG9wYWNpdHk9Ii4xOCIvPjxyZWN0IHg9IjIyNSIgeT0iMTY1IiB3aWR0aD0iNjIiIGhlaWdodD0iMzIiIHJ4PSIxMCIgZmlsbD0iIzEyM2I3MCIvPgo8dGV4dCB4PSIyNTYiIHk9IjQyNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDMiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmZmYiPkxTRDwvdGV4dD48cGF0aCBkPSJNMTEzIDQ1NWgyODYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii43NSIvPjwvc3ZnPg==" alt="Live Smart Dokandary লোগো"><div><strong>Live Smart Dokandary</strong><small>দোকানের হিসাব এখন আরও সহজ</small></div></div>
+ <div class="section"><h2>কাস্টমার যোগ</h2><label>কাস্টমারের নাম</label><input id="custName" placeholder="নাম"><div class="row"><div><label>গ্রাম / ঠিকানা</label><input id="custAddress" placeholder="ঠিকানা"></div><div><label>মোবাইল নম্বর</label><input id="custPhone" inputmode="numeric" placeholder="মোবাইল নম্বর"></div></div><button class="btn full" onclick="addCustomer()">কাস্টমার সংরক্ষণ</button></div>
+ <div class="section"><h2>দোকান থেকে বাকি — কাস্টমারের কাছে</h2><div id="customerList" class="list"></div></div>
+ <div class="section"><h2>কাস্টমারের টাকা আদায়</h2><label>কাস্টমার</label><select id="collectCustomer"></select><div class="row"><div><label>জমার পরিমাণ</label><input id="collectAmount" inputmode="decimal" placeholder="০"></div><div><label>তারিখ</label><input id="collectDate" type="date"></div></div><label>মাধ্যম</label><select id="collectMethod"><option>নগদ</option><option>বিকাশ</option><option>রকেট</option><option>ব্যাংক</option></select><button class="btn full" onclick="collectDue()">টাকা আদায় সংরক্ষণ</button></div>
+</section>
+
+<section id="page-companies" class="page">
+ <div class="page-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3MGQ3ZjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMjNiNzAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icGFwZXIiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlYWY4ZmQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjYmcpIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjIwIiByPSIxNTQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4xMiIvPgo8cGF0aCBkPSJNMTExIDIwNiAyNTYgOTFsMTQ1IDExNXYxNTdhMjIgMjIgMCAwIDEtMjIgMjJIMTMzYTIyIDIyIDAgMCAxLTIyLTIyWiIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNOTEgMjA3IDI1NiA3NmwxNjUgMTMxLTI0IDI5LTE0MS0xMTItMTQxIDExMloiIGZpbGw9IiNkZmY3ZmYiLz4KPHJlY3QgeD0iMTc3IiB5PSIyMTMiIHdpZHRoPSIxNTgiIGhlaWdodD0iMTUwIiByeD0iMTIiIGZpbGw9InVybCgjcGFwZXIpIiBzdHJva2U9IiMxMjNiNzAiIHN0cm9rZS13aWR0aD0iMTAiLz4KPHBhdGggZD0iTTIwMyAyNDloMTA1TTIwMyAyODJoMTA1TTIwMyAzMTVoNjgiIHN0cm9rZT0iIzY1YzhlOCIgc3Ryb2tlLXdpZHRoPSIxMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yNTYgMjE0djE0OSIgc3Ryb2tlPSIjMTIzYjcwIiBzdHJva2Utd2lkdGg9IjgiIG9wYWNpdHk9Ii4xOCIvPjxyZWN0IHg9IjIyNSIgeT0iMTY1IiB3aWR0aD0iNjIiIGhlaWdodD0iMzIiIHJ4PSIxMCIgZmlsbD0iIzEyM2I3MCIvPgo8dGV4dCB4PSIyNTYiIHk9IjQyNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDMiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmZmYiPkxTRDwvdGV4dD48cGF0aCBkPSJNMTEzIDQ1NWgyODYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii43NSIvPjwvc3ZnPg==" alt="Live Smart Dokandary লোগো"><div><strong>Live Smart Dokandary</strong><small>দোকানের হিসাব এখন আরও সহজ</small></div></div>
+ <div class="section"><h2>কোম্পানি যোগ</h2><label>কোম্পানির নাম</label><input id="companyName" placeholder="কোম্পানির নাম"><button class="btn full" onclick="addCompany()">কোম্পানি সংরক্ষণ</button></div>
+ <div class="section"><h2>কোম্পানির দেনার খাতা</h2><div id="companyList" class="list"></div></div>
+ <div class="section"><h2>কোম্পানিকে টাকা পরিশোধ</h2><label>কোম্পানি</label><select id="payCompany"></select><div class="row"><div><label>পরিশোধের পরিমাণ</label><input id="companyPayAmount" inputmode="decimal" placeholder="০"></div><div><label>তারিখ</label><input id="companyPayDate" type="date"></div></div><label>মাধ্যম</label><select id="companyPayMethod"><option>নগদ</option><option>বিকাশ</option><option>রকেট</option><option>ব্যাংক</option></select><button class="btn full" onclick="payCompany()">পরিশোধ সংরক্ষণ</button></div>
+</section>
+
+<section id="page-expenses" class="page">
+ <div class="page-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3MGQ3ZjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMjNiNzAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icGFwZXIiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlYWY4ZmQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjYmcpIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjIwIiByPSIxNTQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4xMiIvPgo8cGF0aCBkPSJNMTExIDIwNiAyNTYgOTFsMTQ1IDExNXYxNTdhMjIgMjIgMCAwIDEtMjIgMjJIMTMzYTIyIDIyIDAgMCAxLTIyLTIyWiIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNOTEgMjA3IDI1NiA3NmwxNjUgMTMxLTI0IDI5LTE0MS0xMTItMTQxIDExMloiIGZpbGw9IiNkZmY3ZmYiLz4KPHJlY3QgeD0iMTc3IiB5PSIyMTMiIHdpZHRoPSIxNTgiIGhlaWdodD0iMTUwIiByeD0iMTIiIGZpbGw9InVybCgjcGFwZXIpIiBzdHJva2U9IiMxMjNiNzAiIHN0cm9rZS13aWR0aD0iMTAiLz4KPHBhdGggZD0iTTIwMyAyNDloMTA1TTIwMyAyODJoMTA1TTIwMyAzMTVoNjgiIHN0cm9rZT0iIzY1YzhlOCIgc3Ryb2tlLXdpZHRoPSIxMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yNTYgMjE0djE0OSIgc3Ryb2tlPSIjMTIzYjcwIiBzdHJva2Utd2lkdGg9IjgiIG9wYWNpdHk9Ii4xOCIvPjxyZWN0IHg9IjIyNSIgeT0iMTY1IiB3aWR0aD0iNjIiIGhlaWdodD0iMzIiIHJ4PSIxMCIgZmlsbD0iIzEyM2I3MCIvPgo8dGV4dCB4PSIyNTYiIHk9IjQyNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDMiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmZmYiPkxTRDwvdGV4dD48cGF0aCBkPSJNMTEzIDQ1NWgyODYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii43NSIvPjwvc3ZnPg==" alt="Live Smart Dokandary লোগো"><div><strong>Live Smart Dokandary</strong><small>দোকানের হিসাব এখন আরও সহজ</small></div></div>
+ <div class="section"><h2>খরচ যোগ</h2><div class="row"><div><label>খরচের ধরন</label><select id="expenseType"><option>দোকান খরচ</option><option>পরিবহন খরচ</option><option>ব্যক্তিগত খরচ</option><option>বিদ্যুৎ বিল</option><option>কর্মচারীর বেতন</option><option>অন্যান্য</option></select></div><div><label>তারিখ</label><input id="expenseDate" type="date"></div></div><label>খরচের বিবরণ</label><input id="expenseNote" placeholder="কী খরচ হয়েছে"><div class="row"><div><label>টাকার পরিমাণ</label><input id="expenseAmount" inputmode="decimal" placeholder="০"></div><div><label>মাধ্যম</label><select id="expenseMethod"><option>নগদ</option><option>বিকাশ</option><option>রকেট</option><option>ব্যাংক</option></select></div></div><button class="btn full" onclick="addExpense()">খরচ সংরক্ষণ</button></div>
+ <div class="section"><h2>খরচের তালিকা</h2><div id="expenseList" class="list"></div></div>
+</section>
+
+<section id="page-rent" class="page">
+ <div class="page-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3MGQ3ZjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMjNiNzAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icGFwZXIiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlYWY4ZmQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjYmcpIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjIwIiByPSIxNTQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4xMiIvPgo8cGF0aCBkPSJNMTExIDIwNiAyNTYgOTFsMTQ1IDExNXYxNTdhMjIgMjIgMCAwIDEtMjIgMjJIMTMzYTIyIDIyIDAgMCAxLTIyLTIyWiIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNOTEgMjA3IDI1NiA3NmwxNjUgMTMxLTI0IDI5LTE0MS0xMTItMTQxIDExMloiIGZpbGw9IiNkZmY3ZmYiLz4KPHJlY3QgeD0iMTc3IiB5PSIyMTMiIHdpZHRoPSIxNTgiIGhlaWdodD0iMTUwIiByeD0iMTIiIGZpbGw9InVybCgjcGFwZXIpIiBzdHJva2U9IiMxMjNiNzAiIHN0cm9rZS13aWR0aD0iMTAiLz4KPHBhdGggZD0iTTIwMyAyNDloMTA1TTIwMyAyODJoMTA1TTIwMyAzMTVoNjgiIHN0cm9rZT0iIzY1YzhlOCIgc3Ryb2tlLXdpZHRoPSIxMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yNTYgMjE0djE0OSIgc3Ryb2tlPSIjMTIzYjcwIiBzdHJva2Utd2lkdGg9IjgiIG9wYWNpdHk9Ii4xOCIvPjxyZWN0IHg9IjIyNSIgeT0iMTY1IiB3aWR0aD0iNjIiIGhlaWdodD0iMzIiIHJ4PSIxMCIgZmlsbD0iIzEyM2I3MCIvPgo8dGV4dCB4PSIyNTYiIHk9IjQyNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDMiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmZmYiPkxTRDwvdGV4dD48cGF0aCBkPSJNMTEzIDQ1NWgyODYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii43NSIvPjwvc3ZnPg==" alt="Live Smart Dokandary লোগো"><div><strong>Live Smart Dokandary</strong><small>দোকানের হিসাব এখন আরও সহজ</small></div></div>
+ <div class="section"><h2>দোকান ভাড়ার হিসাব</h2><label>মাসিক ভাড়া</label><input id="rentMonthly" inputmode="decimal" placeholder="মাসিক ভাড়া"><button class="btn secondary full" onclick="saveRent()">ভাড়ার পরিমাণ সংরক্ষণ</button>
+ <label>ভাড়া দেওয়ার তারিখ</label><input id="rentDate" type="date"><div class="row"><div><label>কত টাকা দিয়েছেন</label><input id="rentPaid" inputmode="decimal" placeholder="০"></div><div><label>কোন মাসের ভাড়া</label><input id="rentMonth" type="month"></div></div><label>মাধ্যম</label><select id="rentMethod"><option>নগদ</option><option>বিকাশ</option><option>রকেট</option><option>ব্যাংক</option></select><button class="btn full" onclick="payRent()">ভাড়া পরিশোধ সংরক্ষণ</button></div>
+ <div class="section"><h2>মাসভিত্তিক ভাড়ার ইতিহাস</h2><div id="rentList" class="list"></div></div>
+</section>
+
+<section id="page-reports" class="page">
+ <div class="page-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3MGQ3ZjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMjNiNzAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icGFwZXIiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlYWY4ZmQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjYmcpIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjIwIiByPSIxNTQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4xMiIvPgo8cGF0aCBkPSJNMTExIDIwNiAyNTYgOTFsMTQ1IDExNXYxNTdhMjIgMjIgMCAwIDEtMjIgMjJIMTMzYTIyIDIyIDAgMCAxLTIyLTIyWiIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNOTEgMjA3IDI1NiA3NmwxNjUgMTMxLTI0IDI5LTE0MS0xMTItMTQxIDExMloiIGZpbGw9IiNkZmY3ZmYiLz4KPHJlY3QgeD0iMTc3IiB5PSIyMTMiIHdpZHRoPSIxNTgiIGhlaWdodD0iMTUwIiByeD0iMTIiIGZpbGw9InVybCgjcGFwZXIpIiBzdHJva2U9IiMxMjNiNzAiIHN0cm9rZS13aWR0aD0iMTAiLz4KPHBhdGggZD0iTTIwMyAyNDloMTA1TTIwMyAyODJoMTA1TTIwMyAzMTVoNjgiIHN0cm9rZT0iIzY1YzhlOCIgc3Ryb2tlLXdpZHRoPSIxMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yNTYgMjE0djE0OSIgc3Ryb2tlPSIjMTIzYjcwIiBzdHJva2Utd2lkdGg9IjgiIG9wYWNpdHk9Ii4xOCIvPjxyZWN0IHg9IjIyNSIgeT0iMTY1IiB3aWR0aD0iNjIiIGhlaWdodD0iMzIiIHJ4PSIxMCIgZmlsbD0iIzEyM2I3MCIvPgo8dGV4dCB4PSIyNTYiIHk9IjQyNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDMiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmZmYiPkxTRDwvdGV4dD48cGF0aCBkPSJNMTEzIDQ1NWgyODYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii43NSIvPjwvc3ZnPg==" alt="Live Smart Dokandary লোগো"><div><strong>Live Smart Dokandary</strong><small>দোকানের হিসাব এখন আরও সহজ</small></div></div>
+ <div class="printhead"><h2>Live Smart Dokandary</h2><h3>দৈনিক ও মাসিক চূড়ান্ত হিসাব</h3><div id="printDate"></div></div>
+ <div class="section no-print"><h2>রিপোর্ট তৈরি</h2><div class="row"><div><label>রিপোর্টের ধরন</label><select id="reportType" onchange="renderReport()"><option value="daily">দৈনিক</option><option value="monthly">মাসিক</option><option value="all">সর্বমোট</option></select></div><div><label>তারিখ / মাস</label><input id="reportDate" type="date" onchange="renderReport()"></div></div><button class="btn full" onclick="window.print()">PDF / প্রিন্ট করুন</button><button class="btn secondary full" onclick="exportData()">সম্পূর্ণ ব্যাকআপ ডাউনলোড</button></div>
+ <div class="section"><h2 id="reportHeading">চূড়ান্ত হিসাব</h2><div id="reportContent"></div></div>
+ <div class="section"><h2>আগের দিনের সংরক্ষিত হিসাব</h2><div id="closedDays" class="list"></div></div>
+</section>
+
+
+<section id="page-dealerCash" class="page">
+ <div class="page-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3MGQ3ZjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMjNiNzAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icGFwZXIiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlYWY4ZmQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjYmcpIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjIwIiByPSIxNTQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4xMiIvPgo8cGF0aCBkPSJNMTExIDIwNiAyNTYgOTFsMTQ1IDExNXYxNTdhMjIgMjIgMCAwIDEtMjIgMjJIMTMzYTIyIDIyIDAgMCAxLTIyLTIyWiIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNOTEgMjA3IDI1NiA3NmwxNjUgMTMxLTI0IDI5LTE0MS0xMTItMTQxIDExMloiIGZpbGw9IiNkZmY3ZmYiLz4KPHJlY3QgeD0iMTc3IiB5PSIyMTMiIHdpZHRoPSIxNTgiIGhlaWdodD0iMTUwIiByeD0iMTIiIGZpbGw9InVybCgjcGFwZXIpIiBzdHJva2U9IiMxMjNiNzAiIHN0cm9rZS13aWR0aD0iMTAiLz4KPHBhdGggZD0iTTIwMyAyNDloMTA1TTIwMyAyODJoMTA1TTIwMyAzMTVoNjgiIHN0cm9rZT0iIzY1YzhlOCIgc3Ryb2tlLXdpZHRoPSIxMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yNTYgMjE0djE0OSIgc3Ryb2tlPSIjMTIzYjcwIiBzdHJva2Utd2lkdGg9IjgiIG9wYWNpdHk9Ii4xOCIvPjxyZWN0IHg9IjIyNSIgeT0iMTY1IiB3aWR0aD0iNjIiIGhlaWdodD0iMzIiIHJ4PSIxMCIgZmlsbD0iIzEyM2I3MCIvPgo8dGV4dCB4PSIyNTYiIHk9IjQyNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDMiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmZmYiPkxTRDwvdGV4dD48cGF0aCBkPSJNMTEzIDQ1NWgyODYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii43NSIvPjwvc3ZnPg==" alt="Live Smart Dokandary লোগো"><div><strong>Live Smart Dokandary</strong><small>দোকানের হিসাব এখন আরও সহজ</small></div></div>
+ <div class="section dc-controls">
+  <h2>দোকানের ক্যাশ হিসাব</h2>
+  <div class="row">
+   <div><label>কোম্পানি নির্বাচন</label><select id="dcCompany" onchange="dcLoad()"></select></div>
+   <div><label>হিসাবের তারিখ</label><input id="dcDate" type="date" onchange="dcLoad()"></div>
+  </div>
+  <div class="row">
+   <div><label>দিনের শুরুর নগদ</label><input id="dcOpening" inputmode="decimal" placeholder="০" oninput="dcRecalc();dcSave(false)"></div>
+   <div><label>দিনের শেষের নগদ</label><input id="dcClosing" readonly value="০"></div>
+  </div>
+  <div class="two">
+   <button class="btn secondary" onclick="dcNewDay()">নতুন দিনের পাতা</button>
+   <button class="btn" onclick="dcSave(true)">হিসাব সংরক্ষণ</button>
+  </div>
+ </div>
+ <div class="section">
+  <div class="two dc-actions">
+   <button class="btn secondary" onclick="dcAddRow()">＋ নতুন সারি</button>
+   <button class="btn secondary" onclick="dcPrint()">A4 PDF / প্রিন্ট</button>
+  </div>
+  <div class="dc-paper">
+   <div class="dc-print-head">
+    <h2>দোকানের ক্যাশ হিসাব</h2>
+    <div id="dcPrintCompany"></div>
+    <div id="dcPrintDate"></div>
+   </div>
+   <div class="dc-summary">
+    <div><small>প্রারম্ভিক নগদ</small><strong id="dcSumOpening">৳ ০</strong></div>
+    <div><small>মোট জমা</small><strong id="dcSumIn">৳ ০</strong></div>
+    <div><small>মোট খরচ</small><strong id="dcSumOut">৳ ০</strong></div>
+    <div><small>সমাপনী নগদ</small><strong id="dcSumClosing">৳ ০</strong></div>
+   </div>
+   <div class="tablewrap">
+    <table class="dc-table">
+     <thead><tr><th>নং</th><th>বিবরণ</th><th>জমা টাকা</th><th>খরচ টাকা</th><th>চলতি ব্যালেন্স</th><th class="no-print">বাদ</th></tr></thead>
+     <tbody id="dcRows"></tbody>
+     <tfoot><tr><th colspan="2">সর্বমোট</th><th id="dcTotalIn">৳ ০</th><th id="dcTotalOut">৳ ০</th><th id="dcTotalBalance">৳ ০</th><th class="no-print"></th></tr></tfoot>
+    </table>
+   </div>
+   <div class="dc-sign"><span>প্রস্তুতকারীর স্বাক্ষর</span><span>যাচাইকারীর স্বাক্ষর</span></div>
+  </div>
+ </div>
+ <div class="section dc-saved-section">
+  <h2>এই কোম্পানির সংরক্ষিত দৈনিক হিসাব</h2>
+  <div id="dcSavedList" class="list"></div>
+ </div>
+</section>
+<style>
+#page-dealerCash .dc-paper{background:#fff;border:1px solid #d5e0e8;border-radius:13px;padding:16px}
+#page-dealerCash .dc-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+#page-dealerCash .dc-summary>div{background:#edf7fb;border:1px solid #d3e8f0;border-radius:10px;padding:10px}
+#page-dealerCash .dc-summary small{display:block;color:#526b80;font-size:11px}
+#page-dealerCash .dc-summary strong{display:block;color:#123b70;font-size:17px;margin-top:4px}
+#page-dealerCash .dc-table input{min-width:82px;padding:8px;border-radius:7px}
+#page-dealerCash .dc-table .dc-desc{min-width:130px}
+#page-dealerCash .dc-table td{vertical-align:middle}
+#page-dealerCash .dc-print-head{display:none;text-align:center;margin-bottom:12px}
+#page-dealerCash .dc-print-head h2{font-size:21px;margin:0 0 7px}
+#page-dealerCash .dc-sign{display:flex;justify-content:space-between;margin:38px 8px 8px;font-size:12px}
+#page-dealerCash .dc-sign span{border-top:1px solid #526273;padding:7px 18px 0}
+@media(max-width:600px){#page-dealerCash .dc-summary{grid-template-columns:repeat(2,minmax(0,1fr))}#page-dealerCash .dc-paper{padding:8px}}
+@page{size:A4 portrait;margin:10mm}
+@media print{
+ body:has(#page-dealerCash.active) header,
+ body:has(#page-dealerCash.active) .datebar,
+ body:has(#page-dealerCash.active) .nav,
+ body:has(#page-dealerCash.active) .dc-controls,
+ body:has(#page-dealerCash.active) .dc-actions,
+ body:has(#page-dealerCash.active) .dc-saved-section,
+ body:has(#page-dealerCash.active) .no-print{display:none!important}
+ body:has(#page-dealerCash.active) .page{display:none!important}
+ body:has(#page-dealerCash.active) #page-dealerCash{display:block!important;border:0;padding:0;min-height:0}
+ body:has(#page-dealerCash.active) .wrap{margin:0;padding:0;border:0;box-shadow:none;max-width:none;background:#fff}
+ body:has(#page-dealerCash.active) #page-dealerCash .section{border:0;box-shadow:none;padding:0;margin:0}
+ body:has(#page-dealerCash.active) #page-dealerCash .dc-paper{border:0;padding:0;border-radius:0}
+ body:has(#page-dealerCash.active) #page-dealerCash .dc-print-head{display:block}
+ body:has(#page-dealerCash.active) #page-dealerCash .dc-summary>div{background:#fff;border:1px solid #bbb}
+ body:has(#page-dealerCash.active) #page-dealerCash .dc-table{font-size:10px}
+ body:has(#page-dealerCash.active) #page-dealerCash .dc-table th,
+ body:has(#page-dealerCash.active) #page-dealerCash .dc-table td{white-space:normal;padding:7px 5px}
+ body:has(#page-dealerCash.active) #page-dealerCash .dc-table input{border:0;padding:2px;background:transparent}
+ body:has(#page-dealerCash.active) #page-dealerCash .dc-sign{margin-top:48px}
+}
+
+/* Live Smart Dokandary brand on every screen; retain original large cards and controls */
+.header-brand{display:flex;align-items:center;gap:11px}
+.header-brand img{width:46px;height:46px;object-fit:cover;border-radius:12px;border:2px solid #ffffffaa;background:#fff}
+.header-brand h1{margin:0}
+.brand-mark{width:88px;height:88px;margin:0 auto 12px;border-radius:20px;overflow:hidden;background:#fff;border:2px solid #cfe5ef;box-shadow:0 5px 16px #123b7030}
+.brand-mark img{width:100%;height:100%;object-fit:cover;display:block}
+.page-brand{display:flex;align-items:center;gap:10px;padding:9px 10px;margin:4px 0 14px;border:1px solid #cfe5ef;border-radius:14px;background:linear-gradient(110deg,#f0fbff,#fff)}
+.page-brand img{width:48px;height:48px;object-fit:cover;border-radius:11px;border:1px solid #cfe5ef;background:#fff}
+.page-brand strong{display:block;color:#123b70;font-size:17px;font-weight:850}
+.page-brand small{display:block;color:#527087;font-size:12px;margin-top:2px}
+@media(max-width:699px){
+ .header-brand img{width:42px;height:42px}
+ .header-brand h1{font-size:19px}
+ .page-brand{padding:8px;margin-bottom:12px}
+ .page-brand img{width:44px;height:44px}
+}
+
+</style>
+
+<section id="page-liveOrders" class="page">
+ <div class="page-brand"><div style="font-size:34px">🧾</div><div><strong>Live Products অর্ডার ড্যাশবোর্ড</strong><small>এই ডিভাইসে জমা হওয়া অর্ডার</small></div></div>
+ <div class="page-backbar"><button class="page-back-btn" type="button" onclick="go('home')">← ড্যাশবোর্ড</button><h2 class="page-screen-title">অর্ডার তালিকা</h2></div>
+ <div class="section"><div class="lp-head"><h2>সংরক্ষিত অর্ডার</h2><strong id="liveOrderCount">০টি</strong></div><div id="liveOrdersList" class="list"></div></div>
+</section>
+
+<section id="page-liveProductsOrder" class="page">
+ <div class="page-brand"><div style="font-size:34px">🛍️</div><div><strong>দোকানদার Live Products অর্ডার</strong><small>পণ্য দেখুন, দাম দেখুন, অর্ডার পাঠান</small></div></div>
+ <div class="page-backbar"><button class="page-back-btn" type="button" onclick="go('categories')">← হিসাব বিভাগ</button><h2 class="page-screen-title">Live Products অর্ডার</h2><button class="calc-open-btn" type="button" onclick="openCalculator()" aria-label="ক্যালকুলেটর">▦</button></div>
+ <div class="section">
+  <div class="lp-head"><h2>প্রোডাক্ট তালিকা</h2><span id="lpProductCount">০টি পণ্য</span></div>
+  <label>পণ্য খুঁজুন</label><input id="lpProductSearch" type="search" placeholder="পণ্যের নাম লিখে খুঁজুন" oninput="lpRender()">
+  <label>ক্যাটাগরি অনুযায়ী দেখুন</label><select id="lpCategoryFilter" onchange="lpRender()"><option value="">সব ক্যাটাগরি</option></select>
+  <div id="lpProductGrid" class="lp-grid"></div>
+ 
+<details class="section no-print" style="margin-bottom:12px">
+  <summary style="font-weight:800;cursor:pointer">দোকানের তথ্য লিখুন</summary>
+  <div class="row"><div><label>দোকানের নাম</label><input id="lpShopName" placeholder="দোকানের নাম"></div><div><label>দোকানদারের নাম</label><input id="lpBuyerName" placeholder="নাম"></div></div>
+  <div class="row"><div><label>মোবাইল নম্বর</label><input id="lpBuyerPhone" inputmode="numeric" placeholder="মোবাইল নম্বর"></div><div><label>মার্কেটের নাম</label><input id="lpMarket" placeholder="মার্কেটের নাম"></div></div>
+  <label>ঠিকানা</label><input id="lpBuyerAddress" placeholder="দোকানের ঠিকানা">
+  <label>নোট</label><input id="lpNote" placeholder="অর্ডার সংক্রান্ত নোট (ঐচ্ছিক)">
+ </details>
+<div class="section lp-cart-section">
+  <div class="lp-head"><h2>অর্ডার সামারি</h2><strong id="lpGrandTotal">৳ ০</strong></div>
+  <div id="lpCartRows"></div>
+  
+  <button class="btn full lp-send-btn" onclick="lpSendOrder()">🟢 WhatsApp-এ অর্ডার পাঠান</button>
+ </div>
+</div>
+ 
+ 
+ 
+ <div class="section no-print" id="lpDealerSuggestPanel">
+  <h2>নতুন পণ্যের ছবি পাঠান</h2>
+  <label>পণ্যের নাম</label><input id="lpSuggestName" placeholder="পণ্যের নাম লিখুন">
+  <label>পণ্যের ছবি</label><input id="lpSuggestImageFile" type="file" accept="image/*">
+  <div id="lpSuggestPreview" class="lp-image-preview">ছবি নির্বাচন করুন</div>
+  <button class="btn full" type="button" onclick="lpSubmitSuggestion()">ছবি অ্যাডমিনের কাছে পাঠান</button>
+ </div>
+</section>
+<div id="lpZoomModal" class="lp-zoom-modal" onclick="if(event.target===this)lpCloseZoom()"><button onclick="lpCloseZoom()" class="lp-zoom-close">×</button><button class="lp-zoom-arrow left" onclick="lpZoomMove(-1)">‹</button><img id="lpZoomImage" alt="পণ্যের ছবি"><button class="lp-zoom-arrow right" onclick="lpZoomMove(1)">›</button><div class="lp-zoom-controls"><button onclick="lpZoomScale(-.2)">−</button><button onclick="lpZoomScale(.2)">＋</button><button onclick="lpZoomScale(0)">↺</button></div></div>
+<section id="page-profile" class="page">
+ <div class="page-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3MGQ3ZjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMjNiNzAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icGFwZXIiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlYWY4ZmQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjYmcpIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjIwIiByPSIxNTQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4xMiIvPgo8cGF0aCBkPSJNMTExIDIwNiAyNTYgOTFsMTQ1IDExNXYxNTdhMjIgMjIgMCAwIDEtMjIgMjJIMTMzYTIyIDIyIDAgMCAxLTIyLTIyWiIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNOTEgMjA3IDI1NiA3NmwxNjUgMTMxLTI0IDI5LTE0MS0xMTItMTQxIDExMloiIGZpbGw9IiNkZmY3ZmYiLz4KPHJlY3QgeD0iMTc3IiB5PSIyMTMiIHdpZHRoPSIxNTgiIGhlaWdodD0iMTUwIiByeD0iMTIiIGZpbGw9InVybCgjcGFwZXIpIiBzdHJva2U9IiMxMjNiNzAiIHN0cm9rZS13aWR0aD0iMTAiLz4KPHBhdGggZD0iTTIwMyAyNDloMTA1TTIwMyAyODJoMTA1TTIwMyAzMTVoNjgiIHN0cm9rZT0iIzY1YzhlOCIgc3Ryb2tlLXdpZHRoPSIxMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yNTYgMjE0djE0OSIgc3Ryb2tlPSIjMTIzYjcwIiBzdHJva2Utd2lkdGg9IjgiIG9wYWNpdHk9Ii4xOCIvPjxyZWN0IHg9IjIyNSIgeT0iMTY1IiB3aWR0aD0iNjIiIGhlaWdodD0iMzIiIHJ4PSIxMCIgZmlsbD0iIzEyM2I3MCIvPgo8dGV4dCB4PSIyNTYiIHk9IjQyNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDMiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmZmYiPkxTRDwvdGV4dD48cGF0aCBkPSJNMTEzIDQ1NWgyODYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii43NSIvPjwvc3ZnPg==" alt="Live Smart Dokandary লোগো"><div><strong>Live Smart Dokandary</strong><small>দোকানের হিসাব এখন আরও সহজ</small></div></div>
+ <div class="section"><h2>আমার প্রোফাইল</h2><div class="profile"><div class="shop-photo-wrap"><div class="shop-photo" id="shopPhotoPreview">🏪</div></div><strong id="profileShop">আমার দোকান</strong><p id="profileOwner">দোকানদারের নাম যোগ করুন</p><p id="profilePhone"></p></div><label>দোকানদারের ছবি</label><input id="shopPhotoFile" type="file" accept="image/*" onchange="previewShopPhoto(event)"><button class="btn secondary full" type="button" onclick="document.getElementById('shopPhotoFile').click()">ছবি নির্বাচন করুন</button><label>দোকানের নাম</label><input id="shopName" placeholder="দোকানের নাম"><label>দোকানদারের নাম</label><input id="ownerName" placeholder="আপনার নাম"><label>মোবাইল নম্বর</label><input id="ownerPhone" inputmode="numeric" placeholder="মোবাইল নম্বর"><label>ঠিকানা</label><input id="shopAddress" placeholder="গ্রাম / বাজার / জেলা"><button class="btn full" onclick="saveProfile()">প্রোফাইল সংরক্ষণ</button></div>
+ <div class="section"><h2>ডেটা ব্যাকআপ ও পুনরুদ্ধার</h2><button class="btn full" onclick="exportData()">ব্যাকআপ ডাউনলোড</button><label>ব্যাকআপ ফাইল থেকে ফিরিয়ে আনুন</label><input id="importFile" type="file" accept="application/json"><button class="btn secondary full" onclick="importData()">ব্যাকআপ পুনরুদ্ধার</button></div>
+ 
+ 
+</section>
+</div>
+
+
+<style>
+#page-liveProductsOrder .lp-head{display:flex;align-items:center;justify-content:space-between;gap:10px}#page-liveProductsOrder .lp-head h2{margin:0}#page-liveProductsOrder .lp-head span{color:#527087;font-size:13px}
+#page-liveProductsOrder .lp-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:13px}
+#page-liveProductsOrder .lp-card{border:1px solid #c9dce6;border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 3px 12px #123b7010;min-width:0}
+#page-liveProductsOrder .lp-photo{height:clamp(280px,62vw,520px);background:#f2f8fb;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+#page-liveProductsOrder .lp-photo img{width:100%;height:100%;object-fit:contain;touch-action:pan-y;cursor:zoom-in}
+#page-liveProductsOrder .lp-photo button{position:absolute;right:7px;top:7px;border:0;border-radius:30px;background:#082f49d9;color:white;padding:6px 10px}
+#page-liveProductsOrder .lp-info{padding:16px}#page-liveProductsOrder .lp-name{font-weight:800;color:#123b70;font-size:20px;min-height:0;margin-bottom:8px}
+#page-liveProductsOrder .lp-price{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin:5px 0 9px}#page-liveProductsOrder .lp-price strong{font-size:25px;color:#08734e}#page-liveProductsOrder .lp-price del{font-size:12px;color:#8494a0}
+#page-liveProductsOrder .lp-qty{display:flex;align-items:center;gap:5px}#page-liveProductsOrder .lp-qty button{width:48px;height:46px;border:0;border-radius:8px;background:#e6f4fa;color:#123b70;font-size:20px;font-weight:800}#page-liveProductsOrder .lp-qty input{min-width:0;width:100%;height:46px;text-align:center;padding:3px}
+#page-liveProductsOrder .lp-admin-actions{display:flex;gap:5px;padding:0 9px 9px}#page-liveProductsOrder .lp-admin-actions button{flex:1;padding:6px 3px;font-size:12px}
+#page-liveProductsOrder .lp-image-preview{height:130px;border:1px dashed #a9c5d3;border-radius:10px;display:flex;align-items:center;justify-content:center;margin:8px 0;overflow:hidden;color:#668094}#page-liveProductsOrder .lp-image-preview img{height:100%;max-width:100%;object-fit:contain}
+#page-liveProductsOrder .lp-cart-row{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #e2ebf0;font-size:14px}#page-liveProductsOrder .lp-send-btn{margin-top:13px;background:#087d4d}
+.lp-zoom-modal{display:none;position:fixed;inset:0;background:#061b2af2;z-index:99999;align-items:center;justify-content:center;flex-direction:column;padding:50px 12px 70px}.lp-zoom-modal.show{display:flex}.lp-zoom-modal img{max-width:95vw;max-height:75vh;object-fit:contain;transform:scale(var(--lpzoom,1));touch-action:pan-x pan-y}.lp-zoom-close{position:absolute;right:14px;top:12px;background:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:28px}.lp-zoom-arrow{position:absolute;top:48%;border:0;border-radius:50%;width:42px;height:42px;font-size:30px;background:#ffffffd9}.lp-zoom-arrow.left{left:8px}.lp-zoom-arrow.right{right:8px}.lp-zoom-controls{position:absolute;bottom:15px;display:flex;gap:12px}.lp-zoom-controls button{width:48px;height:42px;border:0;border-radius:9px;font-size:24px}
+@media(max-width:430px){#page-liveProductsOrder .lp-photo{height:330px}#page-liveProductsOrder .lp-grid{gap:12px}#page-liveProductsOrder .lp-info{padding:13px}#page-liveProductsOrder .lp-name{font-size:19px}}
+@media print{#page-liveProductsOrder .no-print{display:none!important}}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// Supabase project configuration (publishable key; safe for browser use)
+const SUPABASE_URL='https://fkuohjwxavurzjwvtrju.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_zEudDjjeCFqpBHRafG6yaA_QbMAYbeU';
+let sbClient=null;
+try{if(window.supabase?.createClient) sbClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});}catch(e){console.error('Supabase init failed',e);}
+
+
+
+const KEY='liveDokandary_v1';
+const blank=()=>({products:[],sales:[],purchases:[],customers:[],collections:[],companies:[],companyPayments:[],expenses:[],rents:[],closedDays:[],dailyPages:[],profile:{},rentMonthly:0,transactions:[],staff:[],staffAttendance:{},staffPayments:[],shopProducts:[]});
+let db;
+try{db=JSON.parse(localStorage.getItem(KEY)||'null')||blank()}catch(e){db=blank()}
+db={...blank(),...db,profile:db.profile||{},products:db.products||[],sales:db.sales||[],purchases:db.purchases||[],customers:db.customers||[],collections:db.collections||[],companies:db.companies||[],companyPayments:db.companyPayments||[],expenses:db.expenses||[],rents:db.rents||[],closedDays:db.closedDays||[],dailyPages:db.dailyPages||[],transactions:db.transactions||[],staff:db.staff||[],staffAttendance:db.staffAttendance||{},shopProducts:db.shopProducts||[],shopCategories:db.shopCategories||['এসি ও ফ্রিজার স্পেয়ার পার্টস','কসমেটিকস পণ্য','চকলেট পণ্য','শিশুদের পোশাক','বড়দের পোশাক','অন্যান্য'],liveOrders:db.liveOrders||[]};
+const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const bn=s=>String(s??'').replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[+d]);
+const en=s=>String(s??'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+const num=id=>Number(en(document.getElementById(id)?.value||'0'))||0;
+const val=id=>document.getElementById(id)?.value?.trim()||'';
+const money=n=>'৳ '+bn((Number(n)||0).toLocaleString('en-US',{maximumFractionDigits:2}));
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(db));renderAll();scheduleCloudSave()};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const dateLabel=d=>{if(!d)return '';let [y,m,day]=String(d).split('-');let x=new Date(d+'T12:00:00');return bn(`${day}/${m}/${y}`)+' — '+['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'][x.getDay()]};
+const monthLabel=m=>{if(!m)return '';let [y,mo]=String(m).split('-');return bn(`${mo}/${y}`)};
+function ensureDailyPage(d=today()){db.dailyPages=db.dailyPages||[];let page=db.dailyPages.find(x=>x.date===d);if(!page){page={id:uid(),date:d,status:db.closedDays.some(x=>x.date===d)?'বন্ধ':'চলমান',createdAt:new Date().toISOString()};db.dailyPages.push(page);localStorage.setItem(KEY,JSON.stringify(db));scheduleCloudSave();}return page;}
+function seedDailyPagesFromSavedData(){const keys=['sales','purchases','collections','companyPayments','expenses','rents','transactions','closedDays'];const dates=new Set([today(),...(db.dailyPages||[]).map(x=>x.date)]);keys.forEach(k=>(db[k]||[]).forEach(x=>{if(x.date)dates.add(x.date)}));[...dates].filter(Boolean).forEach(d=>ensureDailyPage(d));}
+function refreshTodayPage(){const t=today();ensureDailyPage(t);const dateEl=document.getElementById('dailyDate');if(dateEl&&(!dateEl.value||dateEl.dataset.followToday==='1')){dateEl.value=t;dateEl.dataset.followToday='1';}const todayEl=document.getElementById('todayText');if(todayEl)todayEl.textContent='আজ: '+dateLabel(t);renderAll();}
+let pageHistory=['home'];
+function go(name){
+ const current=document.querySelector('.page.active')?.id?.replace('page-','');
+ if(name==='home') pageHistory=['home'];
+ else if(current && current!==name) pageHistory.push(current);
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+ const target=document.getElementById('page-'+name);
+ if(!target)return;
+ target.classList.add('active');
+ closeMenu();renderAll();if(name==='dealerCash')dcInit();if(name==='staffSalary')staffRender();if(name==='liveProductsOrder')lpInit();window.scrollTo(0,0);
+}
+
+// স্থানীয় অ্যাকাউন্ট ও ডিভাইস-ভিত্তিক সংরক্ষণ।
+const AUTH_KEY='liveSmartDokandary_local_session_v1';
+const USERS_KEY='liveSmartDokandary_local_users_v1';
+const ADMIN_KEY='liveSmartDokandary_local_admin_v1';
+const PAYMENTS_KEY='liveSmartDokandary_local_payments_v1';
+const ADMIN_CONFIG_KEY='liveSmartDokandary_local_admin_profile_v1';
+const digitsOnly=v=>String(v||'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/\D/g,'');
+const normalizeBdPhone=v=>digitsOnly(v);
+const supabasePhone=v=>{const p=normalizeBdPhone(v);return p.startsWith('0')?'+88'+p:'+'+p;};
+// OTP-free login: map Bangladeshi mobile numbers to a deterministic internal email identity. No email is shown to users.
+const phoneAuthEmail=v=>{const p=normalizeBdPhone(v);return 'bd'+p+'@phone-login.lsd.invalid';};
+const validBdPhone=v=>/^01[3-9]\d{8}$/.test(normalizeBdPhone(v));
+const readStore=(k,fallback)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??fallback}catch(e){return fallback}};
+const writeStore=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const getUsers=()=>readStore(USERS_KEY,[]);
+const setUsers=v=>writeStore(USERS_KEY,v);
+const getPayments=()=>readStore(PAYMENTS_KEY,[]);
+const setPayments=v=>writeStore(PAYMENTS_KEY,v);
+let currentAuthUser=null,currentShopAccount=null,currentSubscription=null,adminLogged=false,adminSelectedUserId='';
+let cloudSaveTimer=null,cloudSyncBusy=false,pendingAdminPhoto='',subscriptionExpiryTimer=null;
+const DEFAULT_ADMIN_CONFIG={name:'অ্যাডমিন',bkash:'',rocket:'',bankName:'',bankHolder:'',bankAccount:''};
+function clearLocalSession(){currentAuthUser=null;currentShopAccount=null;currentSubscription=null;adminLogged=false;localStorage.removeItem(AUTH_KEY);}
+function showAuth(which){
+ if(['adminSecurity','adminProfile','admin'].includes(which)&&!adminLogged){alert('এই সুবিধা শুধু অ্যাডমিন ব্যবহার করতে পারবেন।');which='adminLogin';}
+ ['authLogin','authSignup','authForgot','authChange','authAdminLogin','authAdminSignup','authAdmin','authAdminSecurity','authAdminProfile','authPayment'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
+ const target=which==='signup'?'authSignup':which==='forgot'?'authForgot':which==='change'?'authChange':which==='admin'?'authAdmin':which==='adminProfile'?'authAdminProfile':which==='adminSecurity'?'authAdminSecurity':which==='adminLogin'?'authAdminLogin':which==='adminSignup'?'authAdminSignup':which==='payment'?'authPayment':'authLogin';
+ document.getElementById(target)?.classList.remove('hidden');
+ if(which==='admin'&&typeof lpInit==='function')lpInit();
+ if(which==='signup')renderSignupPaymentInfo();if(which==='payment')renderPaymentInfo();
+}
+function forgotDealerPassword(){showAuth('forgot');}
+function resetForgotDealerPassword(){alert('মোবাইল নম্বরের পাসওয়ার্ড নিরাপদে রিসেট করতে Supabase Phone OTP বা মালিক-অনুমোদিত Admin reset প্রয়োজন। এই স্ক্রিনে লোকাল পাসওয়ার্ড বদলানো বন্ধ রাখা হয়েছে।');}
+function showAdminAuth(){showAuth('adminLogin');}
+function openAdminSignup(){showAuth('adminSignup');}
+(function bindOwnerEntry(){const mark=document.getElementById('ownerAccessMark');if(!mark)return;let taps=0,timer=null;mark.addEventListener('click',()=>{taps++;clearTimeout(timer);timer=setTimeout(()=>{taps=0},1800);if(taps>=7){taps=0;clearTimeout(timer);showAdminAuth();}});})();
+async function adminSignup(){
+ const name=val('adminSignupName').trim(),phone=normalizeBdPhone(val('adminSignupPhone')),pass=digitsOnly(val('adminSignupPassword')),again=digitsOnly(val('adminSignupPassword2'));
+ if(!sbClient)return alert('Supabase সংযোগ পাওয়া যায়নি');
+ if(!name||!validBdPhone(phone)||pass.length<6||pass!==again)return alert('নাম, সঠিক মোবাইল নম্বর এবং মিল থাকা কমপক্ষে ৬ সংখ্যার পাসওয়ার্ড দিন।');
+ try{const {data,error}=await sbClient.auth.signUp({email:phoneAuthEmail(phone),password:pass,options:{data:{name,phone,role_request:'admin'}}});if(error)throw error;
+  ['adminSignupName','adminSignupPhone','adminSignupPassword','adminSignupPassword2'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+  alert('অ্যাডমিন লগইন অ্যাকাউন্ট তৈরি হয়েছে। এবার ZIP-এর ADMIN_FIRST_SETUP.sql ফাইলের নির্দেশনা অনুযায়ী Admin অনুমোদন করুন।');showAdminAuth();
+ }catch(e){console.error(e);alert('অ্যাডমিন অ্যাকাউন্ট তৈরি হয়নি: '+(e.message||'Supabase error'));}
+}
+async function adminLogin(){
+ const phone=normalizeBdPhone(val('adminLoginPhone')),password=digitsOnly(val('adminLoginPassword'));
+ if(!sbClient||!validBdPhone(phone)||!password)return alert('সঠিক মোবাইল নম্বর ও পাসওয়ার্ড দিন');
+ try{const {data,error}=await sbClient.auth.signInWithPassword({email:phoneAuthEmail(phone),password});if(error)throw error;
+  const {data:role,error:re}=await sbClient.from('app_admins').select('user_id,display_name').eq('user_id',data.user.id).maybeSingle();if(re)throw re;if(!role){await sbClient.auth.signOut();return alert('এই অ্যাকাউন্টকে এখনো Supabase-এ Admin অনুমোদন দেওয়া হয়নি। ZIP-এর SQL নির্দেশিকা অনুসরণ করুন।');}
+  currentAuthUser={...data.user,uid:data.user.id,phone,role:'admin'};adminLogged=true;await openAdminPanel();
+ }catch(e){console.error(e);alert('অ্যাডমিন লগইন হয়নি: '+(e.message||'তথ্য পরীক্ষা করুন'));}
+}
+async function adminLogout(){adminLogged=false;try{await sbClient?.auth.signOut();}catch(e){console.warn(e);}currentAuthUser=null;currentShopAccount=null;currentSubscription=null;document.getElementById('adminMenuItem')?.style.setProperty('display','none');document.body.classList.add('logged-out');showAuth('login');}
+function showAdminSecurity(){if(!adminLogged)return alert('আগে অ্যাডমিন লগইন করুন');showAuth('adminSecurity');}
+async function saveAdminSecurity(){const p=digitsOnly(val('adminNewPassword')),again=digitsOnly(val('adminNewPassword2'));if(!adminLogged||!sbClient)return alert('অ্যাডমিন লগইন প্রয়োজন');if(p.length<6||p!==again)return alert('নতুন পাসওয়ার্ড দুটি মিলিয়ে কমপক্ষে ৬ সংখ্যা দিন');try{const {error}=await sbClient.auth.updateUser({password:p});if(error)throw error;['adminOldPassword','adminNewPassword','adminNewPassword2'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});alert('অ্যাডমিন পাসওয়ার্ড পরিবর্তন হয়েছে');showAuth('admin');}catch(e){alert('পাসওয়ার্ড পরিবর্তন হয়নি: '+e.message);}}
+async function openAdminPanel(){if(!adminLogged)return showAdminAuth();document.body.classList.add('logged-out');showAuth('admin');await renderAdminPanel();}
+function adminEnterApp(){if(!adminLogged)return alert('আগে অ্যাডমিন লগইন করুন');document.getElementById('adminMenuItem')?.style.setProperty('display','');document.body.classList.remove('logged-out');go('home');}
+async function readAdminConfig(){return {...DEFAULT_ADMIN_CONFIG,...readStore(ADMIN_CONFIG_KEY,{})};}
+async function showAdminProfile(){if(!adminLogged)return alert('আগে অ্যাডমিন লগইন করুন');showAuth('adminProfile');const c=await readAdminConfig();document.getElementById('adminNameInput').value=c.name||'';document.getElementById('adminBkash').value=bn(c.bkash||'');document.getElementById('adminRocket').value=bn(c.rocket||'');document.getElementById('adminBankName').value=c.bankName||'';document.getElementById('adminBankHolder').value=c.bankHolder||'';document.getElementById('adminBankAccount').value=bn(c.bankAccount||'');pendingAdminPhoto=c.photo||'';renderAdminAvatar();}
+function renderAdminAvatar(){const el=document.getElementById('adminAvatarPreview');if(el)el.innerHTML=pendingAdminPhoto?`<img alt="অ্যাডমিন প্রোফাইল" src="${pendingAdminPhoto}">`:'👤';}
+function previewAdminPhoto(ev){const f=ev.target.files&&ev.target.files[0];if(!f)return;if(!f.type.startsWith('image/'))return alert('ছবির ফাইল নির্বাচন করুন');const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const max=640,scale=Math.min(1,max/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);pendingAdminPhoto=canvas.toDataURL('image/jpeg',0.72);renderAdminAvatar();};img.src=String(reader.result||'');};reader.readAsDataURL(f);}
+async function saveAdminProfile(){if(!adminLogged)return alert('আগে অ্যাডমিন লগইন করুন');const c={name:val('adminNameInput'),bkash:digitsOnly(val('adminBkash')),rocket:digitsOnly(val('adminRocket')),bankName:val('adminBankName'),bankHolder:val('adminBankHolder'),bankAccount:digitsOnly(val('adminBankAccount')),photo:pendingAdminPhoto};writeStore(ADMIN_CONFIG_KEY,c);alert('প্রোফাইল ও পেমেন্ট তথ্য সংরক্ষণ হয়েছে');}
+async function renderSignupPaymentInfo(){const el=document.getElementById('signupPaymentInfo');if(!el)return;const c=await readAdminConfig();el.innerHTML=`<strong>পেমেন্ট গ্রহণ:</strong> ${esc(c.name||'অ্যাডমিন')}<br><strong>বিকাশ:</strong> ${esc(bn(c.bkash||'তথ্য যোগ করা হয়নি'))}<br><strong>রকেট:</strong> ${esc(bn(c.rocket||'তথ্য যোগ করা হয়নি'))}<br><strong>ব্যাংক:</strong> ${esc(c.bankName||'তথ্য যোগ করা হয়নি')}<br><strong>অ্যাকাউন্টের নাম:</strong> ${esc(c.bankHolder||'')}<br><strong>অ্যাকাউন্ট নম্বর:</strong> ${esc(bn(c.bankAccount||'তথ্য যোগ করা হয়নি'))}`;}
+async function renderPaymentInfo(){const el=document.getElementById('paymentAdminInfo');if(!el)return;const c=await readAdminConfig();el.innerHTML=`<strong>অ্যাডমিন:</strong> ${esc(c.name||'অ্যাডমিন')}<br><strong>বিকাশ:</strong> ${esc(bn(c.bkash||'তথ্য যোগ করা হয়নি'))}<br><strong>রকেট:</strong> ${esc(bn(c.rocket||'তথ্য যোগ করা হয়নি'))}<br><strong>ব্যাংক:</strong> ${esc(c.bankName||'তথ্য যোগ করা হয়নি')}<br><strong>অ্যাকাউন্টের নাম:</strong> ${esc(c.bankHolder||'')}<br><strong>অ্যাকাউন্ট নম্বর:</strong> ${esc(bn(c.bankAccount||'তথ্য যোগ করা হয়নি'))}`;}
+async function fetchDealerRows(){if(!adminLogged||!sbClient)return [];const {data,error}=await sbClient.from('shop_profiles').select('*').order('created_at',{ascending:false});if(error)throw error;return data||[];}
+async function fetchPayments(){if(!adminLogged||!sbClient)return [];const {data,error}=await sbClient.from('shop_payments').select('*').order('created_at',{ascending:false});if(error)throw error;return data||[];}
+async function renderAdminPanel(){if(!adminLogged)return;const info=document.getElementById('adminAccountInfo'),status=document.getElementById('adminSubStatus'),dealerSelect=document.getElementById('adminDealerSelect');const [rows,payments]=await Promise.all([fetchDealerRows(),fetchPayments()]);if(dealerSelect){const previous=adminSelectedUserId||dealerSelect.value;dealerSelect.innerHTML='<option value="">দোকানদারের অ্যাকাউন্ট নির্বাচন</option>'+rows.map(a=>`<option value="${esc(a.user_id||a.uid)}">${esc(a.name||'নাম নেই')} — ${bn(a.phone||'')}</option>`).join('');if(rows.some(a=>(a.user_id||a.uid)===previous)){dealerSelect.value=previous;adminSelectedUserId=previous;}else{dealerSelect.value='';adminSelectedUserId='';}}if(info)info.innerHTML=rows.length?rows.map(a=>{const id=a.user_id||a.uid,pay=payments.filter(p=>p.user_id===id).sort((x,y)=>String(y.created_at||'').localeCompare(String(x.created_at||'')))[0];const expiry=a.paid_until?new Date(a.paid_until):a.trial_ends_at?new Date(a.trial_ends_at):null;const expired=expiry&&expiry.getTime()<=Date.now();const state=a.status==='suspended'?'স্থগিত':expired?'মেয়াদ শেষ':a.paid_until?'পেইড সক্রিয়':'ফ্রি ট্রায়াল';return `<div class="item"><strong>${esc(a.name||'নাম নেই')}</strong><small>মোবাইল: ${bn(a.phone)} · শর্ট নাম: ${esc(a.short_name||'')} · অবস্থা: ${state} · মেয়াদ: ${expiry?expiry.toLocaleDateString('bn-BD'):'—'} · প্যাকেজ: মাসিক ৳১৯৯</small>${pay?`<small>পেমেন্ট: ${esc(pay.method)} · TrxID: ${esc(pay.trx_id)} · প্রেরক: ${bn(pay.sender_phone)} · ${pay.status==='approved'?'অনুমোদিত':'যাচাই অপেক্ষমাণ'}</small>`:''}${pay&&pay.status!=='approved'?`<button class="btn secondary full" onclick="adminApprovePayment('${id}')">পেমেন্ট যাচাই ও অনুমোদন</button>`:''}<div class="two"><button class="btn" onclick="adminSetSubscription('${id}','active')">সক্রিয় করুন</button><button class="btn danger" onclick="adminSetSubscription('${id}','suspended')">স্থগিত করুন</button></div></div>`;}).join(''):'এখনো কোনো দোকানদার নেই';if(status)status.textContent=`মোট দোকানদার: ${bn(rows.length)} জন`;}
+function selectAdminDealer(id){adminSelectedUserId=id;}
+async function adminSetSubscription(userId,status){if(!adminLogged||!sbClient)return alert('অ্যাডমিন লগইন প্রয়োজন');try{const patch=status==='active'?{status:'active',paid_until:new Date(Date.now()+30*86400000).toISOString()}:{status:'suspended'};const {error}=await sbClient.from('shop_profiles').update(patch).eq('user_id',userId);if(error)throw error;await renderAdminPanel();alert(status==='active'?'৩০ দিনের জন্য অ্যাকাউন্ট সক্রিয় হয়েছে':'অ্যাকাউন্ট স্থগিত হয়েছে');}catch(e){alert('অবস্থা পরিবর্তন হয়নি: '+e.message);}}
+async function adminApprovePayment(userId){if(!adminLogged||!sbClient)return;try{const {data:pending,error:pe}=await sbClient.from('shop_payments').select('id').eq('user_id',userId).eq('status','pending').order('created_at',{ascending:false}).limit(1).maybeSingle();if(pe)throw pe;if(!pending)return alert('অপেক্ষমাণ পেমেন্ট পাওয়া যায়নি');const {error:payErr}=await sbClient.from('shop_payments').update({status:'approved',reviewed_at:new Date().toISOString()}).eq('id',pending.id);if(payErr)throw payErr;const {error:profileErr}=await sbClient.from('shop_profiles').update({status:'active',paid_until:new Date(Date.now()+30*86400000).toISOString()}).eq('user_id',userId);if(profileErr)throw profileErr;await renderAdminPanel();alert('মাসিক প্যাকেজ অনুমোদিত। অ্যাকাউন্ট সক্রিয় হয়েছে।');}catch(e){alert('পেমেন্ট অনুমোদন হয়নি: '+e.message);}}
+function adminResetDealerPassword(){alert('পাসওয়ার্ড পরিবর্তনের জন্য দোকানদারকে পাসওয়ার্ড ভুলে গেছেন অপশন ব্যবহার করতে বলুন।');}
+function authAccount(){return currentShopAccount||currentAuthUser;}
+async function enterApp(){if(currentSubscription?.status==='suspended'){document.body.classList.add('logged-out');showAuth('login');return;}document.body.classList.remove('logged-out');sessionStorage.setItem('liveDokandary_session','1');}
+function startSubscriptionExpiryWatcher(){clearInterval(subscriptionExpiryTimer);}
+async function signupLocal(){
+ const name=val('signupName').trim(),shortName=val('signupShortName').trim(),phone=normalizeBdPhone(val('signupPhone')),pass=digitsOnly(val('signupPassword')),pass2=digitsOnly(val('signupPassword2'));
+ if(!sbClient)return alert('Supabase সংযোগ পাওয়া যায়নি। ইন্টারনেট চালু করে আবার চেষ্টা করুন');
+ if(!name||!shortName||!validBdPhone(phone)||pass.length<6)return alert('নাম, শর্ট নাম, সঠিক মোবাইল নম্বর ও কমপক্ষে ৬ সংখ্যার পাসওয়ার্ড দিন');
+ if(!document.getElementById('signupConsent')?.checked)return alert('সম্মতিপত্রে সম্মতি দিন');if(pass!==pass2)return alert('দুই পাসওয়ার্ড এক নয়');
+ try{
+  const {data,error}=await sbClient.auth.signUp({email:phoneAuthEmail(phone),password:pass,options:{data:{name,short_name:shortName,phone}}});
+  if(error)throw error;if(!data.user)throw new Error('Supabase অ্যাকাউন্ট তৈরি হয়নি');
+  if(!data.session)throw new Error('Supabase Email Confirm বন্ধ করুন: Authentication > Providers > Email > Confirm email OFF');
+  const uid=data.user.id,created=new Date(),trialEnd=new Date(created.getTime()+7*86400000);
+  const {error:pe}=await sbClient.from('shop_profiles').insert({user_id:uid,phone,name,short_name:shortName,status:'active',trial_started_at:created.toISOString(),trial_ends_at:trialEnd.toISOString(),paid_until:null});if(pe)throw pe;
+  const profile={uid,user_id:uid,phone,name,short_name:shortName,status:'active',trial_started_at:created.toISOString(),trial_ends_at:trialEnd.toISOString(),paid_until:null};
+  const users=getUsers();users.push(profile);setUsers(users);
+  ['signupName','signupShortName','signupPhone','signupPassword','signupPassword2'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});document.getElementById('signupConsent').checked=false;
+  alert('অ্যাকাউন্ট তৈরি হয়েছে। আপনার ৭ দিনের ফ্রি ট্রায়াল এখনই শুরু হয়েছে।');
+  await loadShopAccount(data.user,profile);await cloudLoadForCurrentUser();await enterApp();renderAll();
+ }catch(e){console.error(e);alert('অ্যাকাউন্ট তৈরি হয়নি: '+(e.message||'Supabase error'));}
+}
+async function loadShopAccount(user,profile){currentAuthUser=user;currentShopAccount={...profile,id:user.id||user.uid,uid:user.id||user.uid,user_id:user.id||user.uid};currentSubscription={status:profile.status};writeStore(AUTH_KEY,{id:user.id||user.uid,phone:profile.phone});return {account:currentShopAccount,sub:currentSubscription};}
+async function loginLocal(){
+ const phone=normalizeBdPhone(val('loginPhone')),pass=digitsOnly(val('loginPassword'));if(!validBdPhone(phone)||!pass)return alert('সঠিক মোবাইল নম্বর ও পাসওয়ার্ড দিন');if(!sbClient)return alert('Supabase সংযোগ পাওয়া যায়নি');
+ try{const {data,error}=await sbClient.auth.signInWithPassword({email:phoneAuthEmail(phone),password:pass});if(error)throw error;
+  const uid=data.user.id;const {data:profile,error:pe}=await sbClient.from('shop_profiles').select('*').eq('user_id',uid).maybeSingle();if(pe)throw pe;if(!profile)throw new Error('দোকানদারের প্রোফাইল পাওয়া যায়নি');
+  if(profile.status==='suspended')return alert('আপনার অ্যাকাউন্ট স্থগিত আছে। পেমেন্ট করে Admin অনুমোদন নিন।');if(profile.status!=='active')return alert('আপনার অ্যাকাউন্ট সক্রিয় নয়।');const now=Date.now(),trialEnd=profile.trial_ends_at?new Date(profile.trial_ends_at).getTime():0,paidUntil=profile.paid_until?new Date(profile.paid_until).getTime():0;if((paidUntil&&paidUntil<=now)||(!paidUntil&&trialEnd&&trialEnd<=now)){await sbClient.rpc('expire_my_trial');return alert('আপনার ৭ দিনের ফ্রি ট্রায়াল শেষ হয়েছে। মাসিক ৳১৯৯ পেমেন্ট করে Admin অনুমোদন নিলে একই অ্যাকাউন্ট আবার চালু হবে।');}
+  await loadShopAccount(data.user,profile);await cloudLoadForCurrentUser();await enterApp();renderAll();
+ }catch(e){console.error(e);alert('লগইন হয়নি: '+(e.message||'মোবাইল নম্বর বা পাসওয়ার্ড পরীক্ষা করুন'));}
+}
+function showPasswordChange(){closeMenu();showAuth('change');document.body.classList.add('logged-out');}
+async function changeLocalPassword(){const old=digitsOnly(val('oldPassword')),next=digitsOnly(val('newPassword')),again=digitsOnly(val('newPassword2'));if(!currentShopAccount)return alert('আগে লগইন করুন');if(next.length<6)return alert('নতুন পাসওয়ার্ড কমপক্ষে ৬ সংখ্যার হতে হবে');if(next!==again)return alert('নতুন পাসওয়ার্ড দুটি এক নয়');try{const {error}=await sbClient.auth.updateUser({password:next});if(error)throw error;['oldPassword','newPassword','newPassword2'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});alert('পাসওয়ার্ড পরিবর্তন হয়েছে');document.body.classList.remove('logged-out');go('home');}catch(e){alert('পাসওয়ার্ড পরিবর্তন হয়নি: '+e.message);}}
+async function submitPackagePayment(){const phone=normalizeBdPhone(val('payPhone')),password=digitsOnly(val('payPassword')),sender=digitsOnly(val('paySender')),trx=val('payTrx').trim(),method=val('payMethod');if(!validBdPhone(phone)||!password||!sender||!trx)return alert('মোবাইল, পাসওয়ার্ড, প্রেরক নম্বর ও TrxID পূরণ করুন');try{const {data,error}=await sbClient.auth.signInWithPassword({email:phoneAuthEmail(phone),password});if(error)throw error;const {data:profile,error:pe}=await sbClient.from('shop_profiles').select('user_id').eq('user_id',data.user.id).maybeSingle();if(pe)throw pe;if(!profile)throw new Error('দোকানদারের প্রোফাইল পাওয়া যায়নি');const {error:ie}=await sbClient.from('shop_payments').insert({user_id:data.user.id,amount:199,method,trx_id:trx,sender_phone:sender,status:'pending'});if(ie)throw ie;await sbClient.auth.signOut();['payPhone','payPassword','paySender','payTrx'].forEach(id=>document.getElementById(id).value='');alert('পেমেন্ট তথ্য জমা হয়েছে। Admin অনুমোদন দিলে ৩০ দিনের জন্য অ্যাকাউন্ট চালু হবে।');showAuth('login');}catch(e){alert('পেমেন্ট জমা হয়নি: '+e.message);}}
+// Supabase cloud database adapter: one isolated JSON snapshot per authenticated shop.
+function cloudSnapshot(){return {db};}
+async function cloudSaveNow(){if(!sbClient||!currentAuthUser?.id)return false;if(cloudSyncBusy)return false;cloudSyncBusy=true;try{const {error}=await sbClient.from('shop_app_data').upsert({user_id:currentAuthUser.id,payload:db,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;return true;}catch(e){console.error('Cloud save failed',e);return false;}finally{cloudSyncBusy=false;}}
+function scheduleCloudSave(){clearTimeout(cloudSaveTimer);cloudSaveTimer=setTimeout(()=>cloudSaveNow(),1200);}
+async function cloudLoadForCurrentUser(){if(!sbClient||!currentAuthUser?.id)return false;try{const {data,error}=await sbClient.from('shop_app_data').select('payload').eq('user_id',currentAuthUser.id).maybeSingle();if(error)throw error;if(data?.payload){const oldLocal=localStorage.getItem(KEY);if(oldLocal)localStorage.setItem(KEY+'_backup_before_cloud_'+Date.now(),oldLocal);db={...blank(),...data.payload};localStorage.setItem(KEY,JSON.stringify(db));renderAll();}else{await cloudSaveNow();}return true;}catch(e){console.error('Cloud load failed',e);alert('ক্লাউড ডেটা লোড হয়নি। লোকাল ডেটা অক্ষত রাখা হয়েছে।');return false;}}
+async function initAuth(){if(!sbClient){document.body.classList.add('logged-out');showAuth('login');return;}try{const {data}=await sbClient.auth.getSession();const session=data.session;if(!session){document.body.classList.add('logged-out');showAuth('login');return;}const {data:profile,error}=await sbClient.from('shop_profiles').select('*').eq('user_id',session.user.id).maybeSingle();if(error||!profile||profile.status!=='active'){await sbClient.auth.signOut();document.body.classList.add('logged-out');showAuth('login');return;}const now=Date.now(),trialEnd=profile.trial_ends_at?new Date(profile.trial_ends_at).getTime():0,paidUntil=profile.paid_until?new Date(profile.paid_until).getTime():0;if((paidUntil&&paidUntil<=now)||(!paidUntil&&trialEnd&&trialEnd<=now)){await sbClient.rpc('expire_my_trial');await sbClient.auth.signOut();document.body.classList.add('logged-out');showAuth('login');return;}await loadShopAccount(session.user,profile);await cloudLoadForCurrentUser();document.body.classList.remove('logged-out');renderAll();}catch(e){console.error(e);document.body.classList.add('logged-out');showAuth('login');}}
+
+
+function setupPasswordEyes(){
+ const eyeOn='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+ const eyeOff='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.4 0 2.7-.3 3.8-.8"/></svg>';
+ document.querySelectorAll('input[type="password"]').forEach(input=>{
+  if(input.dataset.eyeReady)return;input.dataset.eyeReady='1';
+  const wrap=document.createElement('div');wrap.className='password-wrap';input.parentNode.insertBefore(wrap,input);wrap.appendChild(input);
+  const eye=document.createElement('button');eye.type='button';eye.className='password-eye';eye.innerHTML=eyeOn;eye.setAttribute('aria-label','পাসওয়ার্ড দেখান');
+  eye.addEventListener('click',()=>{const showing=input.type==='text';input.type=showing?'password':'text';eye.innerHTML=showing?eyeOn:eyeOff;eye.setAttribute('aria-label',showing?'পাসওয়ার্ড দেখান':'পাসওয়ার্ড লুকান');});
+  wrap.appendChild(eye);
+ });
+}
+
+async function cloudSyncLater(){if(!currentAuthUser?.id)return alert('আগে দোকানদারের অ্যাকাউন্টে লগইন করুন');const ok=await cloudSaveNow();alert(ok?'হিসাব Supabase Cloud-এ সিঙ্ক হয়েছে।':'ক্লাউড সিঙ্ক হয়নি। ইন্টারনেট ও Supabase Database সেটিং পরীক্ষা করুন।');}
+function toggleMenu(){document.getElementById('menuPanel').classList.toggle('hidden')}
+function closeMenu(){document.getElementById('menuPanel')?.classList.add('hidden')}
+function setCompact(on){document.body.classList.toggle('compact',on);closeMenu()}
+function toggleFullscreen(){
+ closeMenu();
+ if(!document.fullscreenElement){document.documentElement.requestFullscreen?.().catch(()=>{});}
+ else{document.exitFullscreen?.();}
+}
+function goBack(){
+ closeMenu();
+ if(pageHistory.length>1){const previous=pageHistory.pop();document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+previous).classList.add('active');renderAll();window.scrollTo(0,0);}
+ else go('home');
+}
+function logout(){closeMenu();if(confirm('লগ আউট করতে চান?')){clearLocalSession();sessionStorage.removeItem('liveDokandary_session');document.body.classList.add('logged-out');showAuth('login');}}
+function exitApp(){
+ closeMenu();
+ if(confirm('অ্যাপ থেকে বের হতে চান?')){
+  window.close();
+  setTimeout(()=>{if(!window.closed)alert('এই ব্রাউজার থেকে সরাসরি বন্ধ করা যাচ্ছে না। অ্যাপ বন্ধ করতে ব্রাউজার বা ফোনের ব্যাক বোতাম ব্যবহার করুন।');},150);
+ }
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.menu-wrap'))closeMenu()});
+function addItem(el,html){el.innerHTML=html||'<div class="empty">এখনো কোনো তথ্য যোগ করা হয়নি</div>'}
+function transaction(type,amount,detail,date=today(),method='নগদ'){ensureDailyPage(date);db.transactions.push({id:uid(),type,amount,detail,date,method})}
+function dayIsOpen(d=today()){if(db.closedDays.some(x=>x.date===d)){alert('এই দিনের হিসাব বন্ধ করা হয়েছে। নতুন লেনদেনের আগে হিসাব সংশোধন বা পুনরায় খোলার ব্যবস্থা প্রয়োজন।');return false}return true}
+function totals(date=null){
+ const filter=a=>a.filter(x=>!date||x.date===date);
+ const sales=filter(db.sales),purchases=filter(db.purchases),expenses=filter(db.expenses),collections=filter(db.collections),companyPayments=filter(db.companyPayments),rents=filter(db.rents);
+ const saleTotal=sales.reduce((s,x)=>s+x.total,0),purchaseTotal=purchases.reduce((s,x)=>s+x.total,0);
+ const cogs=sales.reduce((s,x)=>s+x.costTotal,0),gross=saleTotal-cogs;
+ const businessExpenses=expenses.filter(x=>x.type!=='ব্যক্তিগত খরচ').reduce((s,x)=>s+x.amount,0)+rents.reduce((s,x)=>s+x.amount,0);
+ const personal=expenses.filter(x=>x.type==='ব্যক্তিগত খরচ').reduce((s,x)=>s+x.amount,0);
+ const collected=collections.reduce((s,x)=>s+x.amount,0);
+ const cashIn=sales.reduce((s,x)=>s+x.paid,0)+collected+purchases.reduce((s,x)=>s+x.paid,0)*0;
+ const cashOut=purchases.reduce((s,x)=>s+x.paid,0)+companyPayments.reduce((s,x)=>s+x.amount,0)+expenses.reduce((s,x)=>s+x.amount,0)+rents.reduce((s,x)=>s+x.amount,0);
+ return {saleTotal,purchaseTotal,cogs,gross,businessExpenses,personal,net:gross-businessExpenses,salesDue:sales.reduce((s,x)=>s+x.due,0)-collections.reduce((s,x)=>s+x.amount,0),cashIn,cashOut,collections:collected,companyPaid:companyPayments.reduce((s,x)=>s+x.amount,0),expenseTotal:expenses.reduce((s,x)=>s+x.amount,0),rentTotal:rents.reduce((s,x)=>s+x.amount,0)};
+}
+function totalDueCustomer(id){return db.sales.filter(x=>x.customerId===id).reduce((s,x)=>s+x.due,0)-db.collections.filter(x=>x.customerId===id).reduce((s,x)=>s+x.amount,0)}
+function totalDueCompany(id){return db.purchases.filter(x=>x.companyId===id).reduce((s,x)=>s+x.due,0)-db.companyPayments.filter(x=>x.companyId===id).reduce((s,x)=>s+x.amount,0)}
+function refreshSelect(id,items,label){let s=document.getElementById(id);if(!s)return;let old=s.value;s.innerHTML='<option value="">নির্বাচন করুন</option>'+items.map(x=>`<option value="${x.id}">${esc(label(x))}</option>`).join('');if(items.some(x=>x.id===old))s.value=old}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function loadExistingProduct(){let p=db.products.find(x=>x.id===val('prodExisting'));if(!p)return;document.getElementById('prodName').value=p.name;document.getElementById('prodCost').value=p.cost;document.getElementById('prodPrice').value=p.price;document.getElementById('prodUnit').value=p.unit;document.getElementById('prodSource').value=p.source||'';document.getElementById('prodStock').value='';document.getElementById('prodPaid').value=''}
+function addProduct(){if(!dayIsOpen())return;let existingId=val('prodExisting'),p=existingId?db.products.find(x=>x.id===existingId):null,name=p?p.name:val('prodName'),cost=num('prodCost'),price=num('prodPrice'),stock=num('prodStock'),paid=num('prodPaid'),unit=val('prodUnit'),source=val('prodSource');if(!name)return alert('পণ্যের নাম লিখুন');if(stock<=0||cost<0||price<0||paid<0)return alert('সঠিক পরিমাণ ও মূল্য লিখুন');if(existingId&&!p)return alert('নির্বাচিত পণ্যটি পাওয়া যায়নি');let total=stock*cost,paidNow=Math.min(paid,total);if(paidNow<total&&!source&&!(p&&p.source))return alert('ক্রয় বাকি থাকলে কোম্পানি / উৎসের নাম লিখুন');let finalSource=source||p?.source||'';let co=db.companies.find(x=>x.name.trim().toLowerCase()===finalSource.trim().toLowerCase());if(finalSource&&!co){co={id:uid(),name:finalSource};db.companies.push(co)}if(p){p.stock+=stock;p.cost=cost;p.price=price;p.source=finalSource||p.source;}else{let id=uid();p={id,name,cost,price,stock:0,unit,source:finalSource};db.products.push(p);p.stock+=stock;}db.purchases.push({id:uid(),productId:p.id,name:p.name,qty:stock,cost,total,paid:paidNow,due:total-paidNow,source:finalSource,date:today(),companyId:co?.id||null});transaction('ক্রয়',total,p.name+' — '+bn(stock)+' '+(p.unit||unit));['prodName','prodCost','prodPrice','prodStock','prodPaid','prodSource'].forEach(x=>document.getElementById(x).value='');document.getElementById('prodExisting').value='';save()}
+function editProduct(id){let p=db.products.find(x=>x.id===id);if(!p)return;let name=prompt('পণ্যের নাম',p.name);if(name===null)return;name=name.trim();if(!name)return alert('পণ্যের নাম খালি রাখা যাবে না');let cost=prompt('প্রতি এককের ক্রয়মূল্য',p.cost);if(cost===null)return;let price=prompt('প্রতি এককের বিক্রয়মূল্য',p.price);if(price===null)return;let stock=prompt('বর্তমান স্টক',p.stock);if(stock===null)return;let unit=prompt('একক',p.unit);if(unit===null)return;let source=prompt('কেনার উৎস / কোম্পানি',p.source||'');if(source===null)return;p.name=name;p.cost=Number(en(cost))||0;p.price=Number(en(price))||0;p.stock=Number(en(stock))||0;p.unit=unit.trim()||p.unit;p.source=source.trim();save()}
+function deleteProduct(id){let p=db.products.find(x=>x.id===id);if(!p)return;if(!confirm('“'+p.name+'” পণ্যটি তালিকা থেকে মুছে ফেলবেন? পুরোনো ক্রয়-বিক্রয়ের ইতিহাস থাকবে।'))return;db.products=db.products.filter(x=>x.id!==id);save()}
+function addSale(){if(!dayIsOpen())return;let id=val('saleProduct'),p=db.products.find(x=>x.id===id),q=num('saleQty'),price=num('salePrice');if(!p||q<=0)return alert('পণ্য ও সঠিক পরিমাণ নির্বাচন করুন');if(q>p.stock)return alert('স্টকে পর্যাপ্ত পণ্য নেই');let total=q*price,paid=Math.min(Math.max(0,num('salePaid')),total),customerName=val('saleCustomer');if(paid<total&&!customerName)return alert('বাকি বিক্রি হলে কাস্টমারের নাম দিন');let customer=db.customers.find(x=>x.name===customerName);if(customerName&&!customer){customer={id:uid(),name:customerName,address:'',phone:''};db.customers.push(customer)}p.stock-=q;db.sales.push({id:uid(),productId:id,name:p.name,qty:q,price,total,paid,due:total-paid,costTotal:q*p.cost,customerId:customer?.id||null,customerName,date:today(),method:val('saleMethod')});transaction('বিক্রি',total,p.name+' — '+bn(q));save()}
+function addCustomer(){let name=val('custName');if(!name)return alert('কাস্টমারের নাম লিখুন');db.customers.push({id:uid(),name,address:val('custAddress'),phone:val('custPhone')});['custName','custAddress','custPhone'].forEach(x=>document.getElementById(x).value='');save()}
+function collectDue(){if(!dayIsOpen(val('collectDate')||today()))return;let id=val('collectCustomer'),amount=Math.max(0,num('collectAmount'));if(!id||amount<=0)return alert('কাস্টমার ও টাকার পরিমাণ দিন');let due=totalDueCustomer(id);if(amount>due)return alert('জমার টাকা মোট বকেয়ার বেশি হতে পারবে না');let date=val('collectDate')||today();db.collections.push({id:uid(),customerId:id,amount,date,method:val('collectMethod')});transaction('বাকি আদায়',amount,db.customers.find(x=>x.id===id)?.name,date,val('collectMethod'));save()}
+function addCompany(){let name=val('companyName');if(!name)return alert('কোম্পানির নাম লিখুন');db.companies.push({id:uid(),name});document.getElementById('companyName').value='';save()}
+function payCompany(){if(!dayIsOpen(val('companyPayDate')||today()))return;let id=val('payCompany'),amount=Math.max(0,num('companyPayAmount'));if(!id||amount<=0)return alert('কোম্পানি ও টাকার পরিমাণ দিন');if(amount>totalDueCompany(id))return alert('পরিশোধের টাকা দেনার বেশি');let date=val('companyPayDate')||today();db.companyPayments.push({id:uid(),companyId:id,amount,date,method:val('companyPayMethod')});transaction('কোম্পানিকে পরিশোধ',amount,db.companies.find(x=>x.id===id)?.name,date,val('companyPayMethod'));save()}
+function addExpense(){if(!dayIsOpen(val('expenseDate')||today()))return;let amount=Math.max(0,num('expenseAmount'));if(amount<=0)return alert('সঠিক টাকার পরিমাণ দিন');let x={id:uid(),type:val('expenseType'),note:val('expenseNote'),amount,date:val('expenseDate')||today(),method:val('expenseMethod')};db.expenses.push(x);transaction(x.type,amount,x.note,x.date,x.method);document.getElementById('expenseAmount').value='';document.getElementById('expenseNote').value='';save()}
+function saveRent(){db.rentMonthly=num('rentMonthly');save();alert('মাসিক ভাড়া সংরক্ষণ হয়েছে')}
+function payRent(){if(!dayIsOpen(val('rentDate')||today()))return;let amount=Math.max(0,num('rentPaid'));if(amount<=0)return alert('ভাড়ার টাকা লিখুন');let x={id:uid(),amount,date:val('rentDate')||today(),month:val('rentMonth')||today().slice(0,7),method:val('rentMethod')};db.rents.push(x);transaction('দোকান ভাড়া',amount,x.month,x.date,x.method);save()}
+function closeDay(){let d=val('dailyDate')||today();if(db.closedDays.some(x=>x.date===d))return alert('এই দিনের হিসাব আগে বন্ধ করা হয়েছে');let t=totals(d);db.closedDays.push({id:uid(),date:d,totals:t,closedAt:new Date().toISOString()});let dp=ensureDailyPage(d);dp.status='বন্ধ';dp.closedAt=new Date().toISOString();save();alert('দিনের হিসাব সংরক্ষিত হয়েছে। এখন PDF তৈরি করতে রিপোর্টে যান।');go('reports');document.getElementById('reportDate').value=d;document.getElementById('reportType').value='daily';renderReport()}
+function renderDashboard(){let t=totals();let customerDue=db.customers.reduce((s,x)=>s+Math.max(0,totalDueCustomer(x.id)),0),companyDue=db.companies.reduce((s,x)=>s+Math.max(0,totalDueCompany(x.id)),0);let stock=db.products.reduce((s,x)=>s+x.stock*x.cost,0);let cards=[['আজকের ক্রয়',t.purchaseTotal],['আজকের বিক্রি',t.saleTotal],['আজকের খরচ',t.expenseTotal+t.rentTotal],['আজকের নিট লাভ',t.net],['দোকান থেকে বাকি',customerDue],['কোম্পানিকে দিতে হবে',companyDue],['স্টকের ক্রয়মূল্য',stock],['আজকের মোট ক্যাশ থেকে বাহির',t.cashIn-t.cashOut],['দোকান ক্যাশের বর্তমান ব্যালেন্স',dcDashboardBalance()],['নগদ বিক্রি',db.sales.filter(x=>x.date===today()&&x.method==='নগদ').reduce((s,x)=>s+x.paid,0)],['মোট বিক্রি হিসাব',t.saleTotal],['মোট ক্যাশে জমা টাকা',t.cashIn]];document.getElementById('dashboardStats').innerHTML=cards.map(x=>`<div class="stat"><small>${x[0]}</small><strong>${money(x[1])}</strong></div>`).join('');let sm=staffMonthValue(),ss=staffRecords().reduce((a,x)=>a+(Number(x.salary)||0),0),sp=staffRecords().reduce((a,x)=>a+staffPaidFor(x.id,sm),0);[['dashStaffSalary',money(ss)],['dashStaffPaid',money(sp)],['dashStaffDue',money(Math.max(0,ss-sp))]].forEach(([id,v])=>{let e=document.getElementById(id);if(e)e.textContent=v})}
+function renderDaily(){let d=val('dailyDate')||today();ensureDailyPage(d);let t=totals(d),closed=db.closedDays.some(x=>x.date===d);document.getElementById('dailyStatus').value=closed?'বন্ধ ও সংরক্ষিত':'চলমান';document.getElementById('dayState').textContent=closed?'হিসাব বন্ধ':'চলমান হিসাব';document.getElementById('dailySummary').innerHTML=[['ক্রয়',t.purchaseTotal],['বিক্রি',t.saleTotal],['খরচ',t.expenseTotal+t.rentTotal],['নিট লাভ',t.net],['আজকে বাকির পরিমাণ',t.salesDue],['ক্যাশ থেকে বাহির',t.cashIn-t.cashOut]].map(x=>`<div class="stat"><small>${x[0]}</small><strong>${money(x[1])}</strong></div>`).join('');let tx=db.transactions.filter(x=>x.date===d).slice().reverse();addItem(document.getElementById('todayTransactions'),tx.map(x=>`<div class="item"><span class="amount">${money(x.amount)}</span><strong>${esc(x.type)}</strong><small>${esc(x.detail)} · ${dateLabel(x.date)}</small></div>`).join(''));let pages=(db.dailyPages||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));addItem(document.getElementById('dailyPageHistory'),pages.map(x=>{let z=totals(x.date);let isClosed=db.closedDays.some(y=>y.date===x.date);return `<div class="item"><strong>${dateLabel(x.date)}</strong><span class="amount">${money(z.saleTotal)}</span><small>${isClosed?'বন্ধ ও সংরক্ষিত':'চলমান'} · মোট বিক্রি</small><button class="btn secondary" onclick="openDailyPage('${x.date}')">এই দিনের পেজ খুলুন</button></div>`}).join(''))}
+function renderLists(){addItem(document.getElementById('purchaseList'),db.purchases.slice().reverse().map(x=>`<div class="item"><span class="amount">${money(x.total)}</span><strong>${esc(x.name)}</strong><small>${dateLabel(x.date)} · পরিমাণ ${bn(x.qty)} · পরিশোধ ${money(x.paid)} · বাকি ${money(x.due)} · উৎস ${esc(x.source||'')}</small></div>`).join(''));addItem(document.getElementById('productList'),db.products.map(p=>`<div class="item"><span class="amount">${bn(p.stock)} ${esc(p.unit)}</span><strong>${esc(p.name)}</strong><small>ক্রয় ${money(p.cost)} · বিক্রি ${money(p.price)} · উৎস ${esc(p.source||'নির্ধারিত নয়')}</small><div style="display:flex;gap:5px;justify-content:flex-end;margin-top:6px"><button class="btn secondary small" style="margin:0;padding:5px 9px" onclick="editProduct('${p.id}')">এডিট</button><button class="btn danger small" style="margin:0;padding:5px 9px" onclick="deleteProduct('${p.id}')">ডিলিট</button></div></div>`).join('')); addItem(document.getElementById('salesList'),db.sales.slice().reverse().map(x=>`<div class="item"><span class="amount">${money(x.total)}</span><strong>${esc(x.name)}</strong><small>${dateLabel(x.date)} · পরিমাণ ${bn(x.qty)} · নগদ ${money(x.paid)} · বাকি ${money(x.due)}</small></div>`).join(''));addItem(document.getElementById('expenseList'),db.expenses.slice().reverse().map(x=>`<div class="item"><span class="amount">${money(x.amount)}</span><strong>${esc(x.type)}</strong><small>${esc(x.note)} · ${dateLabel(x.date)}</small></div>`).join(''));addItem(document.getElementById('customerList'),db.customers.map(c=>`<div class="item"><span class="amount">${money(totalDueCustomer(c.id))}</span><strong>${esc(c.name)}</strong><small>${esc(c.address)} · ${esc(c.phone)} · মোট বাকি</small></div>`).join('')+(db.collections.length?'<div class="item"><strong>টাকা আদায়ের ইতিহাস</strong><small>'+db.collections.slice().reverse().map(x=>{let c=db.customers.find(y=>y.id===x.customerId);return `${esc(c?.name||'কাস্টমার')} · ${dateLabel(x.date)} · ${money(x.amount)} · ${esc(x.method||'নগদ')}`}).join('<br>')+'</small></div>':''));addItem(document.getElementById('companyList'),db.companies.map(c=>`<div class="item"><span class="amount">${money(totalDueCompany(c.id))}</span><strong>${esc(c.name)}</strong><small>বর্তমান দেনা</small></div>`).join('')+(db.companyPayments.length?'<div class="item"><strong>কোম্পানিকে পরিশোধের ইতিহাস</strong><small>'+db.companyPayments.slice().reverse().map(x=>{let c=db.companies.find(y=>y.id===x.companyId);return `${esc(c?.name||'কোম্পানি')} · ${dateLabel(x.date)} · ${money(x.amount)} · ${esc(x.method||'নগদ')}`}).join('<br>')+'</small></div>':''));addItem(document.getElementById('rentList'),db.rents.slice().reverse().map(r=>`<div class="item"><span class="amount">${money(r.amount)}</span><strong>${bn(r.month)}</strong><small>পরিশোধ ${dateLabel(r.date)} · ${esc(r.method)}</small></div>`).join(''));refreshSelect('prodExisting',db.products,x=>x.name);refreshSelect('saleProduct',db.products,x=>x.name);refreshSelect('collectCustomer',db.customers,x=>x.name);refreshSelect('payCompany',db.companies,x=>x.name)}
+function renderReport(){let type=val('reportType')||'daily',d=val('reportDate')||today(),month=d.slice(0,7);let choose=a=>a.filter(x=>type==='all'||(type==='daily'?x.date===d:x.date?.startsWith(month)));let t=type==='daily'?totals(d):null;let sales=choose(db.sales),purchases=choose(db.purchases),expenses=choose(db.expenses),rents=choose(db.rents),collections=choose(db.collections),payments=choose(db.companyPayments);let sale=sales.reduce((s,x)=>s+x.total,0),buy=purchases.reduce((s,x)=>s+x.total,0),cogs=sales.reduce((s,x)=>s+x.costTotal,0),gross=sale-cogs,biz=expenses.filter(x=>x.type!=='ব্যক্তিগত খরচ').reduce((s,x)=>s+x.amount,0)+rents.reduce((s,x)=>s+x.amount,0),personal=expenses.filter(x=>x.type==='ব্যক্তিগত খরচ').reduce((s,x)=>s+x.amount,0);let customerDue=db.customers.reduce((s,x)=>s+Math.max(0,totalDueCustomer(x.id)),0),companyDue=db.companies.reduce((s,x)=>s+Math.max(0,totalDueCompany(x.id)),0);document.getElementById('reportHeading').textContent=type==='daily'?'দৈনিক চূড়ান্ত হিসাব':type==='monthly'?'মাসিক চূড়ান্ত হিসাব':'সর্বমোট চূড়ান্ত হিসাব';document.getElementById('printDate').textContent=type==='daily'?dateLabel(d):type==='monthly'?monthLabel(month):'সর্বমোট';let rows=[['মোট ক্রয়',buy],['মোট বিক্রি',sale],['বিক্রিত পণ্যের ক্রয়মূল্য',cogs],['মোট লাভ',gross],['দোকান ভাড়া',rents.reduce((s,x)=>s+x.amount,0)],['অন্যান্য ব্যবসায়িক খরচ',biz-rents.reduce((s,x)=>s+x.amount,0)],['ব্যক্তিগত খরচ',personal],['নিট ব্যবসায়িক লাভ',gross-biz],['কাস্টমারের কাছে মোট বাকি',customerDue],['কোম্পানি পাবে মোট',companyDue],['কোম্পানিকে নগদ দেয়া মোট',payments.reduce((s,x)=>s+x.amount,0)],['এই সময়ে বাকি আদায়',collections.reduce((s,x)=>s+x.amount,0)]];document.getElementById('reportContent').innerHTML='<div class="tablewrap"><table><thead><tr><th>হিসাবের বিবরণ</th><th>টাকা</th></tr></thead><tbody>'+rows.map(r=>`<tr><td>${r[0]}</td><td>${money(r[1])}</td></tr>`).join('')+'</tbody></table></div><h3>পণ্যভিত্তিক বিক্রির বিবরণ</h3><div class="tablewrap"><table><thead><tr><th>পণ্যের নাম</th><th>পরিমাণ</th><th>বিক্রি</th><th>পণ্যের লাভ</th></tr></thead><tbody>'+sales.map(x=>`<tr><td>${esc(x.name)}</td><td>${bn(x.qty)}</td><td>${money(x.total)}</td><td>${money(x.total-x.costTotal)}</td></tr>`).join('')+'</tbody></table></div>';addItem(document.getElementById('closedDays'),db.closedDays.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<div class="item"><strong>${dateLabel(x.date)}</strong><span class="amount">${money(x.totals.net)}</span><small>সংরক্ষিত চূড়ান্ত হিসাব</small><button class="btn secondary" onclick="openDayReport('${x.date}')">এই দিনের PDF দেখুন</button></div>`).join(''))}
+function openDailyPage(d){document.getElementById('dailyDate').value=d;document.getElementById('dailyDate').dataset.followToday=d===today()?'1':'0';renderDaily();window.scrollTo(0,0)}
+function openDayReport(d){document.getElementById('reportType').value='daily';document.getElementById('reportDate').value=d;renderReport();window.print()}
+let pendingShopPhoto='';
+function previewShopPhoto(ev){const f=ev.target.files&&ev.target.files[0];if(!f)return;if(!f.type.startsWith('image/'))return alert('ছবির ফাইল নির্বাচন করুন');if(f.size>12*1024*1024)return alert('১২ এমবির চেয়ে ছোট ছবি নির্বাচন করুন');const reader=new FileReader();reader.onerror=()=>alert('ছবিটি পড়া যায়নি');reader.onload=()=>{const img=new Image();img.onerror=()=>alert('ছবিটি খোলা যায়নি');img.onload=()=>{const max=560,scale=Math.min(1,max/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,canvas.width,canvas.height);pendingShopPhoto=canvas.toDataURL('image/jpeg',0.68);renderShopPhoto()};img.src=String(reader.result||'')};reader.readAsDataURL(f)}
+function renderShopPhoto(){const el=document.getElementById('shopPhotoPreview');if(!el)return;el.innerHTML=pendingShopPhoto?`<img alt="দোকানদারের ছবি" src="${pendingShopPhoto}">`:'🏪'}
+function saveProfile(){const old=db.profile||{};db.profile={...old,shop:val('shopName'),owner:val('ownerName'),phone:val('ownerPhone'),address:val('shopAddress'),photo:pendingShopPhoto||old.photo||''};try{save();alert('প্রোফাইল ও দোকানদারের ছবি সংরক্ষণ হয়েছে')}catch(e){alert('ছবি বা তথ্য সংরক্ষণ করা যায়নি। ছোট ছবি নির্বাচন করুন অথবা কিছু স্টোরেজ খালি করুন।')}}
+function renderProfile(){let p=db.profile||{};pendingShopPhoto=p.photo||'';document.getElementById('shopName').value=p.shop||'';document.getElementById('ownerName').value=p.owner||'';document.getElementById('ownerPhone').value=p.phone||'';document.getElementById('shopAddress').value=p.address||'';document.getElementById('profileShop').textContent=p.shop||'আমার দোকান';document.getElementById('profileOwner').textContent=p.owner||'দোকানদারের নাম যোগ করুন';document.getElementById('profilePhone').textContent=p.phone||'';renderShopPhoto();document.getElementById('rentMonthly').value=db.rentMonthly||''}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Live-Dokandary-Backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(){let f=document.getElementById('importFile').files[0];if(!f)return alert('ব্যাকআপ ফাইল নির্বাচন করুন');let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x||!Array.isArray(x.products)||!Array.isArray(x.sales)||!Array.isArray(x.purchases))throw 0;if(!confirm('বর্তমান হিসাবের বদলে ব্যাকআপের তথ্য বসবে। চালিয়ে যাবেন?'))return;db=x;save();alert('ব্যাকআপ পুনরুদ্ধার হয়েছে')}catch(e){alert('সঠিক ব্যাকআপ ফাইল নয়')}};r.readAsText(f)}
+
+const DC_PREFIX='liveDokandary_dealer_cash_v1_';
+let dcRows=[];
+function dcKey(company,date){return DC_PREFIX+encodeURIComponent(company||'general')+'_'+date}
+function dcCompanyName(){
+ const s=document.getElementById('dcCompany');
+ return s?.selectedOptions?.[0]?.textContent||'সাধারণ ক্যাশ';
+}
+function dcRead(company,date){
+ try{return JSON.parse(localStorage.getItem(dcKey(company,date))||'null')}catch(e){return null}
+}
+function dcLoad(){
+ const company=document.getElementById('dcCompany')?.value||'general';
+ const date=document.getElementById('dcDate')?.value||today();
+ const data=dcRead(company,date);
+ dcRows=Array.isArray(data?.rows)?data.rows.map(r=>({...r})):[];
+ document.getElementById('dcOpening').value=data?.opening??'';
+ dcRenderRows();
+ dcRecalc();
+ dcRenderSaved();
+}
+function dcInit(){
+ const sel=document.getElementById('dcCompany');
+ if(!sel)return;
+ const keep=sel.value;
+ sel.innerHTML='<option value="general">সাধারণ / নিজস্ব ক্যাশ</option>'+
+  db.companies.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+ if([...sel.options].some(o=>o.value===keep))sel.value=keep;
+ if(!document.getElementById('dcDate').value)document.getElementById('dcDate').value=today();
+ dcLoad();
+}
+function dcRenderRows(){
+ const body=document.getElementById('dcRows');
+ if(!body)return;
+ body.innerHTML=dcRows.map((r,i)=>`<tr>
+  <td>${bn(i+1)}</td>
+  <td><input class="dc-desc" value="${esc(r.detail||'')}" placeholder="বিবরণ" oninput="dcEdit(${i},'detail',this.value)"></td>
+  <td><input inputmode="decimal" value="${esc(bn(r.in||''))}" placeholder="০" oninput="dcEdit(${i},'in',this.value)"></td>
+  <td><input inputmode="decimal" value="${esc(bn(r.out||''))}" placeholder="০" oninput="dcEdit(${i},'out',this.value)"></td>
+  <td id="dcBal${i}">৳ ০</td>
+  <td class="no-print"><button class="btn danger" style="margin:0;padding:7px 9px" onclick="dcRemoveRow(${i})">×</button></td>
+ </tr>`).join('');
+ if(!dcRows.length)body.innerHTML='<tr><td colspan="6" class="empty">নতুন সারি যোগ করুন</td></tr>';
+ dcRecalc();
+}
+function dcEdit(i,k,v){
+ dcRows[i][k]=k==='detail'?v:en(v);
+ dcRecalc();
+ dcSave(false);
+}
+function dcAddRow(){dcRows.push({detail:'',in:'',out:''});dcRenderRows();dcSave(false)}
+function dcRemoveRow(i){dcRows.splice(i,1);dcRenderRows();dcSave(false)}
+function dcRecalc(){
+ const opening=Number(en(document.getElementById('dcOpening')?.value||'0'))||0;
+ const ins=dcRows.reduce((s,r)=>s+(Number(en(r.in||0))||0),0);
+ const outs=dcRows.reduce((s,r)=>s+(Number(en(r.out||0))||0),0);
+ let balance=opening;
+ dcRows.forEach((r,i)=>{
+  balance+=(Number(en(r.in||0))||0)-(Number(en(r.out||0))||0);
+  const el=document.getElementById('dcBal'+i);
+  if(el)el.textContent=money(balance);
+ });
+ const closing=opening+ins-outs;
+ const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=money(v)};
+ document.getElementById('dcClosing').value=bn(closing);
+ set('dcSumOpening',opening);set('dcSumIn',ins);set('dcSumOut',outs);set('dcSumClosing',closing);
+ set('dcTotalIn',ins);set('dcTotalOut',outs);set('dcTotalBalance',closing);
+ document.getElementById('dcPrintCompany').textContent=dcCompanyName();
+ document.getElementById('dcPrintDate').textContent=dateLabel(document.getElementById('dcDate')?.value||today());
+}
+function dcSave(showMessage){
+ const company=document.getElementById('dcCompany').value||'general';
+ const date=document.getElementById('dcDate').value||today();
+ const data={
+  company,date,
+  opening:en(document.getElementById('dcOpening').value||'0'),
+  rows:dcRows.map(r=>({...r,in:en(r.in||''),out:en(r.out||'')})),
+  updatedAt:new Date().toISOString()
+ };
+ localStorage.setItem(dcKey(company,date),JSON.stringify(data));
+ scheduleCloudSave();
+ dcRenderSaved();
+ renderDashboard();
+ if(showMessage)alert('দোকানের ক্যাশ হিসাব সংরক্ষণ হয়েছে');
+}
+function dcNewDay(){
+ const input=document.getElementById('dcDate');
+ const next=new Date((input.value||today())+'T12:00:00');
+ next.setDate(next.getDate()+1);
+ input.value=[next.getFullYear(),String(next.getMonth()+1).padStart(2,'0'),String(next.getDate()).padStart(2,'0')].join('-');
+ dcLoad();
+}
+function dcRenderSaved(){
+ const el=document.getElementById('dcSavedList');
+ if(!el)return;
+ const company=document.getElementById('dcCompany')?.value||'general';
+ const items=[];
+ for(let i=0;i<localStorage.length;i++){
+  const key=localStorage.key(i);
+  if(key?.startsWith(DC_PREFIX)){
+   try{const x=JSON.parse(localStorage.getItem(key));if(x.company===company)items.push(x)}catch(e){}
+  }
+ }
+ items.sort((a,b)=>b.date.localeCompare(a.date));
+ el.innerHTML=items.map(x=>{
+  const closing=(Number(en(x.opening||0))||0)+x.rows.reduce((s,r)=>s+(Number(en(r.in||0))||0)-(Number(en(r.out||0))||0),0);
+  return `<div class="item"><strong>${dateLabel(x.date)}</strong><span class="amount">${money(closing)}</span><small>${esc(dcCompanyName())} · ${bn(x.rows.length)}টি লেনদেন</small><button class="btn secondary" onclick="dcOpenSaved('${x.date}')">খুলুন</button></div>`;
+ }).join('')||'<div class="empty">এখনো কোনো হিসাব সংরক্ষণ করা হয়নি</div>';
+}
+function dcOpenSaved(date){document.getElementById('dcDate').value=date;dcLoad()}
+function dcPrint(){dcRecalc();window.print()}
+function dcDashboardBalance(){
+ const latestByCompany={};
+ for(let i=0;i<localStorage.length;i++){
+  const key=localStorage.key(i);
+  if(key?.startsWith(DC_PREFIX)){
+   try{
+    const x=JSON.parse(localStorage.getItem(key));
+    if(!latestByCompany[x.company]||x.date>latestByCompany[x.company].date)latestByCompany[x.company]=x;
+   }catch(e){}
+  }
+ }
+ return Object.values(latestByCompany).reduce((total,x)=>
+  total+(Number(en(x.opening||0))||0)+x.rows.reduce((s,r)=>s+(Number(en(r.in||0))||0)-(Number(en(r.out||0))||0),0),0);
+}
+
+
+function setupSeparateScreens(){
+ const titles={daily:'দৈনিক হিসাব',products:'পণ্য ও স্টক',sales:'বিক্রি',customers:'কাস্টমারের খাতা',companies:'কোম্পানির খাতা',expenses:'খরচের খাতা',rent:'দোকান ভাড়া',reports:'রিপোর্ট ও PDF',dealerCash:'দোকানের ক্যাশ হিসাব',profile:'আমার প্রোফাইল'};
+ Object.entries(titles).forEach(([id,title])=>{
+  const page=document.getElementById('page-'+id);
+  if(!page)return;
+  let bar=page.querySelector('.page-backbar');
+  if(!bar){
+   bar=document.createElement('div');bar.className='page-backbar';
+   bar.innerHTML=`<button class="page-back-btn" type="button" onclick="goBack()">← পেছনে</button><h2 class="page-screen-title">${title}</h2>`;
+   page.insertBefore(bar,page.firstChild);
+  }
+  let calc=bar.querySelector('.calc-open-btn');
+  if(!calc){
+   calc=document.createElement('button');calc.type='button';calc.className='calc-open-btn page-calc-open-btn';
+   calc.setAttribute('aria-label','ক্যালকুলেটর');calc.title='ক্যালকুলেটর';calc.addEventListener('click',openCalculator);bar.appendChild(calc);
+  }
+  calc.textContent='+';
+ });
+}
+function normalizeBanglaUI(root=document.body){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(n=>{if(!n.parentElement?.closest('script,style'))n.nodeValue=bn(n.nodeValue)});
+ root.querySelectorAll('input:not([type="date"]):not([type="month"]):not([type="file"]),textarea').forEach(el=>{
+  if(el.value)el.value=bn(el.value);
+  if(el.placeholder)el.placeholder=bn(el.placeholder);
+ });
+ root.querySelectorAll('option').forEach(el=>{const v=bn(el.textContent);if(v!==el.textContent)el.textContent=v;});
+}
+function setupBanglaNumberInputs(){
+ document.querySelectorAll('input:not([type="date"]):not([type="month"]):not([type="file"]),textarea').forEach(el=>{
+  if(el.dataset.bnReady)return;el.dataset.bnReady='1';
+  el.addEventListener('input',()=>{
+   const start=el.selectionStart,old=el.value;el.value=bn(old);
+   try{el.setSelectionRange(start,start)}catch(e){}
+  });
+ });
+}
+
+
+let staffZoomLevel=1;
+function staffMonthValue(){return document.getElementById('staffMonth')?.value||today().slice(0,7)}
+function staffRecords(){db.staff=db.staff||[];return db.staff}
+function staffPayments(){db.staffPayments=db.staffPayments||[];return db.staffPayments}
+function staffPaidFor(id,month=staffMonthValue()){return staffPayments().filter(p=>p.staffId===id&&p.month===month).reduce((s,p)=>s+(Number(p.amount)||0),0)}
+function staffAdd(){const name=val('staffNewName'),role=val('staffNewRole'),salary=num('staffNewSalary');if(!name)return alert('কর্মচারীর নাম লিখুন');if(salary<=0)return alert('মাসিক বেতনের পরিমাণ লিখুন');staffRecords().push({id:uid(),name,role,salary});['staffNewName','staffNewRole','staffNewSalary'].forEach(id=>document.getElementById(id).value='');staffSaveSilent();staffRender();renderDashboard()}
+function staffDeleteEmployee(id){if(!confirm('এই কর্মচারী ও তার বেতন তালিকা মুছে ফেলবেন?'))return;db.staff=db.staff.filter(x=>x.id!==id);staffSaveSilent();staffRender();renderDashboard()}
+function staffRenderEmployees(){const el=document.getElementById('staffEmployeeList');if(!el)return;el.innerHTML=staffRecords().map(x=>`<div class="item"><strong>${esc(x.name)}</strong><small>${esc(x.role||'')} · মাসিক বেতন ${money(x.salary)}</small><button class="btn danger" onclick="staffDeleteEmployee('${x.id}')">ডিলিট</button></div>`).join('')||'<div class="item">কোনো কর্মচারী যোগ করা হয়নি</div>'}
+function staffRender(){const m=document.getElementById('staffMonth');if(m&&!m.value)m.value=today().slice(0,7);const month=staffMonthValue(),rows=staffRecords(),tbody=document.getElementById('staffRows');if(!tbody)return;let sums={salary:0,paid:0,due:0};tbody.innerHTML=rows.map((x,i)=>{const paid=staffPaidFor(x.id,month),salary=Number(x.salary)||0,due=Math.max(0,salary-paid);sums.salary+=salary;sums.paid+=paid;sums.due+=due;return `<tr data-staff-id="${x.id}"><td>${bn(i+1)}</td><td>${esc(x.name)}</td><td>${esc(x.role||'—')}</td><td>${money(salary)}</td><td>${money(paid)}</td><td>${money(due)}</td><td class="no-print"><input id="staffPay_${x.id}" inputmode="decimal" placeholder="টাকা"><button class="btn staff-pay-btn" onclick="staffRecordPayment('${x.id}')">জমা</button></td><td class="no-print"><button class="staff-delete" onclick="staffDeleteEmployee('${x.id}')">×</button></td></tr>`}).join('');[['staffCount',bn(rows.length)],['staffPayable',money(sums.salary)],['staffPaid',money(sums.paid)],['staffDue',money(sums.due)],['staffTotalSalary',money(sums.salary)],['staffTotalPaid',money(sums.paid)],['staffTotalDue',money(sums.due)]].forEach(([id,v])=>{const e=document.getElementById(id);if(e)e.textContent=v});const pm=document.getElementById('staffPrintMonth');if(pm)pm.textContent=bn(month.split('-').reverse().join('/'));const ps=document.getElementById('staffPrintShop');if(ps)ps.textContent=db.profile?.shop||'';staffRenderEmployees();staffRenderHistory();}
+function staffRecordPayment(id){const x=staffRecords().find(z=>z.id===id);if(!x)return;const input=document.getElementById('staffPay_'+id),amount=Number(en(input?.value||''))||0;if(amount<=0)return alert('কত টাকা বেতন দিয়েছেন লিখুন');const month=staffMonthValue(),paid=staffPaidFor(id,month),due=Math.max(0,(Number(x.salary)||0)-paid);if(amount>due)return alert('এই মাসের বাকি বেতনের চেয়ে বেশি টাকা দেওয়া যাবে না');const date=today();const method='নগদ';staffPayments().push({id:uid(),staffId:id,amount,date,month,method});db.expenses=db.expenses||[];db.expenses.push({id:uid(),type:'কর্মচারীর বেতন',note:x.name+' — '+month,amount,date,method});transaction('কর্মচারীর বেতন',amount,x.name,date,method);if(input)input.value='';staffSaveSilent();staffRender();renderDashboard();}
+function staffRenderHistory(){const el=document.getElementById('staffPaymentHistory');if(!el)return;const list=staffPayments().filter(p=>p.month===staffMonthValue()).slice().reverse();el.innerHTML=list.map(p=>{const x=staffRecords().find(z=>z.id===p.staffId);return `<div class="item"><span class="amount">${money(p.amount)}</span><strong>${esc(x?.name||'মুছে ফেলা কর্মচারী')}</strong><small>${dateLabel(p.date)} · ${monthLabel(p.month)} · ${esc(p.method||'নগদ')}</small></div>`}).join('')||'<div class="item">এই মাসে কোনো বেতন পরিশোধ করা হয়নি</div>'}
+function staffSave(){staffSaveSilent();alert('বেতনের হিসাব সংরক্ষণ হয়েছে')}
+function staffZoom(delta){staffZoomLevel=delta===0?1:Math.max(.55,Math.min(1.6,staffZoomLevel+delta));document.getElementById('staffPaper')?.style.setProperty('--staff-zoom',staffZoomLevel)}
+function staffPrint(){staffSaveSilent();document.body.classList.add('staff-printing');window.print();setTimeout(()=>document.body.classList.remove('staff-printing'),700)}
+function staffSaveSilent(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+
+// Live Products ordering module
+let lpPendingImage='';let lpZoomIndex=0;let lpZoomLevel=1;
+const lpProducts=()=>{db.shopProducts=db.shopProducts||[];return db.shopProducts};
+const lpEsc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function lpCategories(){db.shopCategories=Array.isArray(db.shopCategories)?db.shopCategories:['এসি ও ফ্রিজার স্পেয়ার পার্টস','কসমেটিকস পণ্য','চকলেট পণ্য','শিশুদের পোশাক','বড়দের পোশাক','অন্যান্য'];if(!db.shopCategories.includes('অন্যান্য'))db.shopCategories.push('অন্যান্য');return db.shopCategories}
+function lpFillCategories(){
+ const cats=lpCategories(),filter=document.getElementById('lpCategoryFilter'),select=document.getElementById('lpCategory'),list=document.getElementById('lpCategoryAdminList');
+ if(filter){const keep=filter.value;filter.innerHTML='<option value="">সব ক্যাটাগরি</option>'+cats.map(c=>`<option value="${lpEsc(c)}">${lpEsc(c)}</option>`).join('');if(cats.includes(keep))filter.value=keep}
+ if(select){const keep=select.value;select.innerHTML=cats.map(c=>`<option value="${lpEsc(c)}">${lpEsc(c)}</option>`).join('');if(cats.includes(keep))select.value=keep}
+ if(list)list.innerHTML=cats.map(c=>`<div class="item" style="display:flex;align-items:center;justify-content:space-between;gap:8px"><strong>${lpEsc(c)}</strong>${c==='অন্যান্য'?'':`<button class="btn danger" type="button" onclick='lpDeleteCategory("${encodeURIComponent(c)}")'>মুছুন</button>`}</div>`).join('');
+}
+function lpAddCategory(){
+ if(!lpIsAdmin())return alert('শুধু অ্যাডমিন ক্যাটাগরি যোগ করতে পারবেন');
+ const input=document.getElementById('lpNewCategory'),name=(input?.value||'').trim();
+ if(!name)return alert('ক্যাটাগরির নাম লিখুন');
+ const cats=lpCategories();
+ if(cats.some(c=>c.toLocaleLowerCase()===name.toLocaleLowerCase()))return alert('এই ক্যাটাগরি আগে থেকেই আছে');
+ cats.splice(Math.max(0,cats.length-1),0,name);
+ try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){return alert('ডেটা সংরক্ষণ করা যায়নি। স্টোরেজ খালি করুন')}
+ if(input)input.value='';lpFillCategories();lpRender();alert('নতুন ক্যাটাগরি যোগ হয়েছে');
+}
+function lpDeleteCategory(encoded){
+ if(!lpIsAdmin())return;
+ const name=decodeURIComponent(encoded);
+ if(name==='অন্যান্য')return;
+ if(!confirm('এই ক্যাটাগরি মুছে ফেলবেন? এর পণ্যগুলো “অন্যান্য” ক্যাটাগরিতে যাবে।'))return;
+ db.shopCategories=lpCategories().filter(c=>c!==name);
+ lpProducts().forEach(p=>{if((p.category||'অন্যান্য')===name)p.category='অন্যান্য'});
+ localStorage.setItem(KEY,JSON.stringify(db));lpFillCategories();lpRender();
+}
+
+function lpIsAdmin(){return !!adminLogged;}
+function lpInit(){lpFillCategories();const panel=document.getElementById('liveProductAdminPanel');if(panel)panel.style.display=lpIsAdmin()?'block':'none';const f=document.getElementById('lpImageFile');if(f&&!f.dataset.bound){f.dataset.bound='1';f.addEventListener('change',lpReadImage)}const sf=document.getElementById('lpSuggestImageFile');if(sf&&!sf.dataset.bound){sf.dataset.bound='1';sf.addEventListener('change',lpReadSuggestionImage)}lpRender();}
+function lpReadImage(e){const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/'))return alert('ছবির ফাইল নির্বাচন করুন');const reader=new FileReader();reader.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),max=1100,scale=Math.min(1,max/Math.max(im.width,im.height));c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext('2d').drawImage(im,0,0,c.width,c.height);lpPendingImage=c.toDataURL('image/jpeg',.84);document.getElementById('lpImagePreview').innerHTML=`<img src="${lpPendingImage}">`};im.src=reader.result};reader.readAsDataURL(file)}
+function lpResetForm(){['lpEditId','lpName','lpMrp','lpPrice'].forEach(id=>document.getElementById(id).value='');lpPendingImage='';document.getElementById('lpImageFile').value='';document.getElementById('lpImagePreview').textContent='ছবি নির্বাচন করুন';lpFillCategories()}
+function lpSaveProduct(){if(!lpIsAdmin())return alert('শুধু অ্যাডমিন পণ্য যোগ বা পরিবর্তন করতে পারবেন');const name=val('lpName'),price=num('lpPrice'),mrp=num('lpMrp'),id=val('lpEditId');if(!name)return alert('পণ্যের নাম লিখুন');if(price<=0)return alert('পণ্যের অর্ডার দাম লিখুন');let old=lpProducts().find(x=>x.id===id);if(!old&&!lpPendingImage)return alert('পণ্যের ছবি নির্বাচন করুন');const category=val('lpCategory')||'অন্যান্য';if(old){old.name=name;old.price=price;old.mrp=mrp;old.category=category;if(lpPendingImage)old.image=lpPendingImage}else lpProducts().push({id:uid(),name,price,mrp,category,image:lpPendingImage});localStorage.setItem(KEY,JSON.stringify(db));lpResetForm();lpRender();alert('পণ্য সংরক্ষণ হয়েছে')}
+function lpEditProduct(id){const p=lpProducts().find(x=>x.id===id);if(!p)return;document.getElementById('lpEditId').value=id;document.getElementById('lpName').value=p.name;document.getElementById('lpMrp').value=bn(p.mrp||'');document.getElementById('lpPrice').value=bn(p.price);lpFillCategories();document.getElementById('lpCategory').value=p.category||'অন্যান্য';lpPendingImage='';document.getElementById('lpImagePreview').innerHTML=p.image?`<img src="${p.image}">`:'ছবি নির্বাচন করুন';document.getElementById('liveProductAdminPanel').scrollIntoView({behavior:'smooth'})}
+function lpDeleteProduct(id){if(!lpIsAdmin())return;if(!confirm('এই পণ্যটি মুছে ফেলবেন?'))return;db.shopProducts=lpProducts().filter(x=>x.id!==id);localStorage.setItem(KEY,JSON.stringify(db));lpRender()}
+let lpSuggestImage='';
+function lpReadSuggestionImage(e){const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/'))return alert('ছবির ফাইল নির্বাচন করুন');const reader=new FileReader();reader.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),max=1000,scale=Math.min(1,max/Math.max(im.width,im.height));c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext('2d').drawImage(im,0,0,c.width,c.height);lpSuggestImage=c.toDataURL('image/jpeg',.82);document.getElementById('lpSuggestPreview').innerHTML=`<img src="${lpSuggestImage}">`};im.src=reader.result};reader.readAsDataURL(file)}
+async function lpSubmitSuggestion(){
+ const name=val('lpSuggestName').trim();
+ if(!name)return alert('পণ্যের নাম লিখুন');
+ if(!lpSuggestImage)return alert('পণ্যের ছবি নির্বাচন করুন');
+ const fileData=lpSuggestImage;
+ db.shopProductRequests=db.shopProductRequests||[];
+ db.shopProductRequests.push({id:uid(),name,price:0,mrp:0,image:fileData,status:'pending',submittedAt:new Date().toISOString(),shopName:val('lpShopName')||db.profile?.shopName||'',buyerName:val('lpBuyerName')||db.profile?.ownerName||''});
+ localStorage.setItem(KEY,JSON.stringify(db));
+ try{
+  const response=await fetch(fileData);
+  const blob=await response.blob();
+  const file=new File([blob],'Product_Suggestion.jpg',{type:blob.type||'image/jpeg'});
+  const shareText='নতুন পণ্যের ছবি\nপণ্যের নাম: '+name;
+  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+   await navigator.share({title:'নতুন পণ্যের ছবি',text:shareText,files:[file]});
+  }else{
+   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Product_Suggestion.jpg';a.click();
+   setTimeout(()=>URL.revokeObjectURL(url),30000);
+   location.href='https://wa.me/8801607153990?text='+encodeURIComponent(shareText);
+   alert('পণ্যের ছবি ডাউনলোড হয়েছে। WhatsApp খুললে ছবিটি সংযুক্ত করে পাঠান।');
+  }
+ }catch(e){
+  if(e&&e.name==='AbortError')return;
+  alert('ছবিটি অ্যাপে সংরক্ষিত হয়েছে। WhatsApp খোলা যায়নি—আবার বাটনে চাপ দিন।');
+  return;
+ }
+ document.getElementById('lpSuggestName').value='';
+ document.getElementById('lpSuggestImageFile').value='';
+ document.getElementById('lpSuggestPreview').textContent='ছবি নির্বাচন করুন';
+ lpSuggestImage='';lpRender();
+}
+function lpApproveSuggestion(id){if(!lpIsAdmin())return;db.shopProductRequests=db.shopProductRequests||[];const q=db.shopProductRequests.find(x=>x.id===id);if(!q)return;const tp=Number(en(prompt('এই পণ্যের TP / অর্ডার দাম লিখুন','0')||'0'));if(!tp||tp<=0)return alert('সঠিক TP দাম দিন');const mrp=Number(en(prompt('এই পণ্যের MRP দাম লিখুন','0')||'0'));if(!confirm('এই পণ্যটি দোকানদারদের অর্ডার তালিকায় যুক্ত করবেন?'))return;lpProducts().push({id:uid(),name:q.name,price:tp,mrp,image:q.image});db.shopProductRequests=db.shopProductRequests.filter(x=>x.id!==id);localStorage.setItem(KEY,JSON.stringify(db));lpRender();alert('পণ্য তালিকায় যুক্ত হয়েছে')}
+function lpRejectSuggestion(id){if(!lpIsAdmin())return;if(!confirm('এই পণ্য প্রস্তাবটি মুছে ফেলবেন?'))return;db.shopProductRequests=(db.shopProductRequests||[]).filter(x=>x.id!==id);localStorage.setItem(KEY,JSON.stringify(db));lpRender()}
+function lpQty(id){return Math.max(0,Number(en(document.getElementById('lpq_'+id)?.value||0))||0)}
+function lpChangeQty(id,d){const el=document.getElementById('lpq_'+id);if(!el)return;el.value=bn(Math.max(0,lpQty(id)+d));lpUpdateCart()}
+function lpUpdateCart(){let all=lpProducts();all.forEach(p=>{const s=document.getElementById('lpsub_'+p.id);if(s)s.textContent=money(lpQty(p.id)*p.price)});let rows=all.map(p=>({...p,qty:lpQty(p.id)})).filter(p=>p.qty>0),total=rows.reduce((s,p)=>s+p.qty*p.price,0);const box=document.getElementById('lpCartRows');if(box)box.innerHTML=rows.map(p=>`<div class="lp-cart-row"><span>${lpEsc(p.name)} × ${bn(p.qty)}</span><strong>${money(p.qty*p.price)}</strong></div>`).join('')||'<div class="item">এখনো কোনো পণ্য নির্বাচন করা হয়নি</div>';const t=document.getElementById('lpGrandTotal');if(t)t.textContent=money(total)}
+function lpRender(){
+ const grid=document.getElementById('lpProductGrid');if(!grid)return;
+ lpFillCategories();
+ const all=lpProducts(),search=(document.getElementById('lpProductSearch')?.value||'').trim().toLocaleLowerCase(),category=document.getElementById('lpCategoryFilter')?.value||'';
+ const products=all.filter(p=>(!category||(p.category||'অন্যান্য')===category)&&(!search||[p.name,p.category,p.description].some(x=>String(x||'').toLocaleLowerCase().includes(search))));
+ const count=document.getElementById('lpProductCount');if(count)count.textContent=bn(products.length)+'টি পণ্য';
+ grid.innerHTML=products.map((p,i)=>{const originalIndex=all.findIndex(x=>x.id===p.id);return `<article class="lp-card"><div class="lp-photo"><img src="${p.image||''}" alt="${lpEsc(p.name)}" onclick="lpOpenZoom(${originalIndex})"><button onclick="lpOpenZoom(${originalIndex})">⤢ ছবি বড় করুন</button></div><div class="lp-info"><div class="lp-name">${lpEsc(p.name)}</div><div class="muted">${lpEsc(p.category||'অন্যান্য')}</div><div class="lp-price"><strong>TP ${money(p.price)}</strong>${p.mrp?`<del>MRP ${money(p.mrp)}</del>`:''}</div><div class="lp-qty"><button onclick="lpChangeQty('${p.id}',-1)">−</button><input id="lpq_${p.id}" inputmode="numeric" value="০" oninput="this.value=bn(en(this.value).replace(/[^0-9]/g,''));lpUpdateCart()"><button onclick="lpChangeQty('${p.id}',1)">＋</button></div><div style="text-align:right;font-weight:800;color:#08734e;margin-top:9px">মোট: <span id="lpsub_${p.id}">${money(0)}</span></div></div></article>`}).join('')||'<div class="item">এই খোঁজে কোনো পণ্য পাওয়া যায়নি</div>';
+ const a=document.getElementById('lpAdminList');if(a){const req=db.shopProductRequests||[];a.innerHTML=(req.length?'<h3>দোকানদারের নতুন পণ্য প্রস্তাব ('+bn(req.length)+')</h3>'+req.map(q=>`<div class="item"><strong>${lpEsc(q.name)}</strong><small>দোকান: ${lpEsc(q.shopName||'—')} · প্রস্তাবিত TP: ${money(q.price)}</small>${q.image?`<img src="${q.image}" style="width:100%;max-height:180px;object-fit:contain">`:''}<div class="two"><button class="btn" onclick="lpApproveSuggestion('${q.id}')">অনুমোদন করে যোগ</button><button class="btn danger" onclick="lpRejectSuggestion('${q.id}')">বাতিল</button></div></div>`).join(''):'<div class="item">নতুন কোনো পণ্য প্রস্তাব নেই</div>')+'<h3>বর্তমান পণ্য ('+bn(all.length)+')</h3>'+all.map(p=>`<div class="item"><strong>${lpEsc(p.name)}</strong><small>${lpEsc(p.category||'অন্যান্য')}</small><span class="amount">${money(p.price)}</span><div class="two"><button class="btn secondary" onclick="lpEditProduct('${p.id}')">পরিবর্তন</button><button class="btn danger" onclick="lpDeleteProduct('${p.id}')">মুছুন</button></div></div>`).join('')}
+ lpUpdateCart();
+}
+
+function lpOpenZoom(i){lpZoomIndex=i;lpZoomLevel=1;lpShowZoom();document.getElementById('lpZoomModal').classList.add('show')}
+function lpShowZoom(){const p=lpProducts()[lpZoomIndex];const im=document.getElementById('lpZoomImage');if(im){im.src=p?.image||'';im.style.setProperty('--lpzoom',lpZoomLevel);im.style.transform=`scale(${lpZoomLevel})`}}
+function lpZoomMove(d){lpZoomIndex=(lpZoomIndex+d+lpProducts().length)%lpProducts().length;lpZoomLevel=1;lpShowZoom()}
+function lpZoomScale(d){lpZoomLevel=d===0?1:Math.max(.6,Math.min(3,lpZoomLevel+d));lpShowZoom()}
+function lpCloseZoom(){document.getElementById('lpZoomModal').classList.remove('show')}
+
+function lpPdfEscape(s){return String(s).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)')}
+function lpCanvasPdf(jpegBytes,width,height){
+ const enc=new TextEncoder(),chunks=[],push=s=>chunks.push(typeof s==='string'?enc.encode(s):s);
+ const offsets=[0];let pos=0;const add=s=>{const b=typeof s==='string'?enc.encode(s):s;chunks.push(b);pos+=b.length};
+ add('%PDF-1.4\n');
+ const obj=(n,body)=>{offsets[n]=pos;add(n+' 0 obj\n'+body+'\nendobj\n')};
+ obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+ obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+ const pw=595.28,ph=pw*height/width;
+ obj(3,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`);
+ offsets[4]=pos;add('4 0 obj\n<< /Type /XObject /Subtype /Image /Width '+width+' /Height '+height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpegBytes.length+' >>\nstream\n');add(jpegBytes);add('\nendstream\nendobj\n');
+ const stream=`q\n${pw} 0 0 ${ph} 0 0 cm\n/Im0 Do\nQ`;
+ obj(5,`<< /Length ${enc.encode(stream).length} >>\nstream\n${stream}\nendstream`);
+ const xref=pos;add('xref\n0 6\n0000000000 65535 f \n');for(let i=1;i<=5;i++)add(String(offsets[i]).padStart(10,'0')+' 00000 n \n');
+ add('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF');
+ return new Blob(chunks,{type:'application/pdf'});
+}
+async function lpSendOrder(){
+ try{
+  const rows=lpProducts().map(p=>({...p,qty:Number(lpQty(p.id))||0})).filter(p=>p.qty>0);
+  if(!rows.length){alert('অর্ডারের জন্য পণ্য ও পরিমাণ নির্বাচন করুন');return;}
+  const total=rows.reduce((s,p)=>s+p.qty*(Number(p.price)||0),0),profile=db.profile||{};
+  const shop=val('lpShopName')||profile.shop||'—';
+  const market=val('lpMarket')||'—';
+  const note=val('lpNote').trim()||'—';
+  const mobile=val('lpBuyerPhone')||profile.phone||'—';
+  const address=val('lpBuyerAddress').trim()||profile.address||profile.shopAddress||profile.fullAddress||'—';
+
+  // Create the order slip as a real PNG file, then use the same Android native
+  // file-share flow used by the user's working Heavenco catalog app.
+  const width=1400, margin=36, headerH=370, rowH=158, totalH=100;
+  const height=headerH+rows.length*rowH+totalH+margin*2;
+  const canvas=document.createElement('canvas');
+  canvas.width=width*2; canvas.height=height*2;
+  const ctx=canvas.getContext('2d');
+  if(!ctx)throw new Error('অর্ডার স্লিপের ছবি তৈরি করা যায়নি');
+  ctx.scale(2,2);
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,width,height);
+  ctx.fillStyle='#082f49';ctx.textAlign='center';
+  ctx.font='bold 48px sans-serif';ctx.fillText('অর্ডার স্লিপ',width/2,62);
+  ctx.textAlign='left';ctx.fillStyle='#17384b';ctx.font='27px sans-serif';
+  ctx.fillText('দোকানের নাম: '+shop,margin,132);
+  ctx.fillText('মার্কেটের নাম: '+market,730,132);
+  ctx.fillText('মোবাইল নম্বর: '+mobile,margin,194);
+  ctx.fillText('ঠিকানা: '+address,730,194);
+  ctx.fillText('নোট: '+note,730,256);
+  ctx.fillText('তারিখ: '+dateLabel(today()),margin,318);
+
+  const cols=[90,170,430,150,140,190,194], xs=[margin];
+  for(let i=0;i<cols.length;i++)xs.push(xs[i]+cols[i]);
+  const tableW=cols.reduce((a,b)=>a+b,0), top=headerH;
+  const labels=['নং','ছবি','পণ্যের নাম','MRP','TP','পরিমাণ','মোট টাকা'];
+  ctx.fillStyle='#e5f4fc';ctx.strokeStyle='#9dbbca';ctx.lineWidth=1;
+  for(let j=0;j<cols.length;j++){
+   ctx.fillRect(xs[j],top,cols[j],62);ctx.strokeRect(xs[j],top,cols[j],62);
+   ctx.fillStyle='#082f49';ctx.font='bold 23px sans-serif';ctx.textAlign='center';
+   ctx.fillText(labels[j],xs[j]+cols[j]/2,top+39);ctx.fillStyle='#e5f4fc';
+  }
+  for(let i=0;i<rows.length;i++){
+   const p=rows[i],y=top+62+i*rowH;
+   for(let j=0;j<cols.length;j++){ctx.fillStyle='#fff';ctx.fillRect(xs[j],y,cols[j],rowH);ctx.strokeStyle='#9dbbca';ctx.strokeRect(xs[j],y,cols[j],rowH);}
+   ctx.fillStyle='#17384b';ctx.font='24px sans-serif';ctx.textAlign='center';
+   ctx.fillText(bn(i+1),xs[0]+cols[0]/2,y+82);
+   if(p.image){
+    const im=await new Promise(resolve=>{const z=new Image();z.onload=()=>resolve(z);z.onerror=()=>resolve(null);z.src=p.image;});
+    if(im){const sc=Math.min((cols[1]-24)/im.width,(rowH-22)/im.height);const iw=im.width*sc,ih=im.height*sc;ctx.drawImage(im,xs[1]+(cols[1]-iw)/2,y+(rowH-ih)/2,iw,ih);}
+   }
+   ctx.textAlign='center';ctx.font='22px sans-serif';
+   ctx.fillText(String(p.name||'').slice(0,30),xs[2]+cols[2]/2,y+82);
+   ctx.fillText(bn(p.mrp||0),xs[3]+cols[3]/2,y+82);
+   ctx.fillText(bn(p.price||0),xs[4]+cols[4]/2,y+82);
+   ctx.fillText(bn(p.qty)+' পিস',xs[5]+cols[5]/2,y+82);
+   ctx.fillText(money(p.qty*(Number(p.price)||0)),xs[6]+cols[6]/2,y+82);
+  }
+  const ty=top+62+rows.length*rowH+20;
+  ctx.fillStyle='#082f49';ctx.fillRect(margin,ty,tableW,totalH-10);
+  ctx.fillStyle='#fff';ctx.font='bold 36px sans-serif';ctx.textAlign='left';
+  ctx.fillText('সর্বমোট',margin+28,ty+57);
+  ctx.textAlign='right';ctx.fillText(money(total)+' টাকা',margin+tableW-28,ty+57);
+
+  const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('PNG তৈরি করা যায়নি')),'image/png'));
+  const file=new File([blob],'Live-Smart-Dokandary-Order.png',{type:'image/png'});
+  if(!navigator.share || !navigator.canShare || !navigator.canShare({files:[file]})){
+   alert('এই WebView থেকে ছবিসহ Share চালু নেই। APK Builder-এ File/Share permission বা native sharing চালু করতে হবে।');
+   return;
+  }
+
+  const orderRecord={id:uid(),createdAt:new Date().toISOString(),date:today(),dateLabel:dateLabel(today()),
+   shop,buyer:val('lpBuyerName')||profile.ownerName||'—',market,mobile,address,note,total,
+   items:rows.map(p=>({id:p.id,name:p.name,category:p.category||'অন্যান্য',price:p.price,mrp:p.mrp||0,qty:p.qty,image:p.image||''}))};
+  // Store the order history if space is available. A full Local Storage
+  // must never block sharing the already-created order slip.
+  let orderSaved=true;
+  db.liveOrders=db.liveOrders||[];db.liveOrders.unshift(orderRecord);
+  try{
+   localStorage.setItem(KEY,JSON.stringify(db));
+  }catch(storageError){
+   orderSaved=false;
+   db.liveOrders.shift();
+   console.warn('Order history could not be saved because device storage is full:',storageError);
+  }
+  if(orderSaved && typeof renderLiveOrders==='function')renderLiveOrders();
+
+  // Open Android's native share chooser even if local history storage is full.
+  await navigator.share({files:[file],title:'অর্ডার স্লিপ'});
+  if(!orderSaved)alert('অর্ডার স্লিপ শেয়ার করা হয়েছে। তবে ফোনের স্টোরেজ পূর্ণ থাকায় অর্ডারের ইতিহাস সংরক্ষণ হয়নি। Supabase সংযোগের পর এই সীমাবদ্ধতা দূর হবে।');
+ }catch(err){
+  if(err&&err.name==='AbortError')return;
+  console.error('lpSendOrder error:',err);
+  alert('অর্ডার স্লিপ শেয়ার করতে সমস্যা হয়েছে: '+(err&&err.message?err.message:'আবার চেষ্টা করুন'));
+ }
+}
+function renderLiveOrders(){
+ const list=document.getElementById('liveOrdersList');
+ const count=document.getElementById('liveOrderCount');
+ if(!list&&!count)return;
+ const orders=Array.isArray(db.liveOrders)?db.liveOrders:[];
+ if(count)count.textContent=bn(orders.length)+'টি';
+ if(!list)return;
+ if(!orders.length){list.innerHTML='<div class="empty-state">এখনো কোনো অর্ডার সংরক্ষণ হয়নি</div>';return;}
+ list.innerHTML=orders.map(o=>{
+  const items=Array.isArray(o.items)?o.items:[];
+  const itemText=items.map(x=>esc(x.name||'পণ্য')+' × '+bn(x.qty||0)).join('、');
+  return `<div class="item"><strong>${esc(o.shop||'দোকান')}</strong><span class="amount">${money(o.total||0)}</span><small>${esc(o.dateLabel||o.date||'')} · ${esc(o.market||'')}</small><div>${itemText}</div><small>মোবাইল: ${esc(o.mobile||'—')}</small><small>ঠিকানা: ${esc(o.address||'—')}</small></div>`;
+ }).join('');
+}
+function renderAll(){renderDashboard();renderDaily();renderLists();renderReport();renderProfile();renderLiveOrders();normalizeBanglaUI()}
+document.getElementById('dailyDate').value=today();document.getElementById('reportDate').value=today();['collectDate','companyPayDate','expenseDate','rentDate'].forEach(id=>document.getElementById(id).value=today());document.getElementById('rentMonth').value=today().slice(0,7);document.getElementById('todayText').textContent='আজ: '+dateLabel(today());seedDailyPagesFromSavedData();ensureDailyPage(today());document.querySelectorAll('input[type="date"]').forEach(el=>{el.setAttribute('lang','en-GB');el.setAttribute('aria-label','তারিখ দিন/মাস/বছর');});document.querySelectorAll('input[inputmode="decimal"],input[inputmode="numeric"]').forEach(el=>el.addEventListener('input',()=>{let pos=el.selectionStart;el.value=bn(el.value);try{el.setSelectionRange(pos,pos)}catch(e){}}));document.getElementById('dailyDate').dataset.followToday='1';document.getElementById('dailyDate').addEventListener('change',()=>{document.getElementById('dailyDate').dataset.followToday=document.getElementById('dailyDate').value===today()?'1':'0';ensureDailyPage(val('dailyDate'));renderDaily()});setupSeparateScreens();setupBanglaNumberInputs();
+const banglaObserver=new MutationObserver(records=>{records.forEach(r=>{r.addedNodes.forEach(n=>{if(n.nodeType===Node.TEXT_NODE)n.nodeValue=bn(n.nodeValue);else if(n.nodeType===Node.ELEMENT_NODE)normalizeBanglaUI(n)})})});
+banglaObserver.observe(document.body,{subtree:true,childList:true});
+renderAll();setupPasswordEyes();normalizeBanglaUI();initAuth();document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshTodayPage()});window.addEventListener('focus',refreshTodayPage);
+let calcValue='0',calcStored=null,calcOp=null,calcFresh=false,calcCleared=false;
+const calcOpLabel={'+':'+','-':'−','*':'×','/':'÷'};
+function calcShow(){
+ const display=document.getElementById('calcDisplay');if(!display)return;
+ if(calcCleared){display.textContent='';return;}
+ let out=bn(calcValue);
+ if(calcStored!==null&&calcOp){out=bn(String(calcStored))+' '+(calcOpLabel[calcOp]||calcOp)+(calcFresh?'':' '+bn(calcValue));}
+ display.textContent=out;
+}
+function openCalculator(){document.getElementById('calculatorModal').classList.add('show');calcShow()}
+function closeCalculator(){document.getElementById('calculatorModal').classList.remove('show')}
+function calcClear(){calcValue='0';calcStored=null;calcOp=null;calcFresh=false;calcCleared=true;calcShow()}
+function calcDigit(d){
+ if(calcCleared){calcValue=(d==='.')?'0.':d;calcCleared=false;calcFresh=false;calcShow();return;}
+ if(calcFresh){calcValue='0';calcFresh=false}
+ if(d==='.') {if(!calcValue.includes('.'))calcValue+='.'}
+ else {calcValue=calcValue==='0'?d:calcValue+d}
+ calcShow();
+}
+function calcOperator(op){
+  if(calcCleared){calcCleared=false;calcValue='0';}
+  if(op==='%'){
+    const current=Number(calcValue);
+    if(!Number.isFinite(current))return;
+    if(calcStored!==null && (calcOp==='+' || calcOp==='-')){
+      calcValue=String(calcStored*current/100);
+    }else{
+      calcValue=String(current/100);
+    }
+    calcFresh=false;
+    calcShow();
+    return;
+  }
+  if(!['+','-','*','/'].includes(op))return;
+  if(calcStored!==null && calcOp && !calcFresh)calcEquals(false);
+  calcStored=Number(calcValue);
+  calcOp=op;
+  calcFresh=true;
+  calcShow();
+}
+function calcEquals(show=true){
+  if(calcStored===null||!calcOp)return;
+  const a=calcStored,b=Number(calcValue);
+  let n;
+  if(calcOp==='+')n=a+b;
+  else if(calcOp==='-')n=a-b;
+  else if(calcOp==='*')n=a*b;
+  else n=b===0?NaN:a/b;
+  calcValue=Number.isFinite(n)?String(Number(n.toFixed(10))):'0';
+  calcStored=null;calcOp=null;calcFresh=true;
+  if(show)calcShow();
+}
+function calcBack(){if(calcCleared){calcCleared=false;calcValue='0';calcShow();return;}if(calcFresh&&calcStored!==null)return;calcValue=calcValue.length>1?calcValue.slice(0,-1):'0';if(calcValue==='-')calcValue='0';calcShow()}
+function calcSign(){if(calcCleared){calcCleared=false;calcValue='0';}if(calcValue!=='0')calcValue=calcValue.startsWith('-')?calcValue.slice(1):'-'+calcValue;calcShow()}
+
+
+// বাংলা তারিখ ইনপুট: দিন/মাস/বছর (মাসের জন্য মাস/বছর)
+(function setupBanglaDateDisplay(){
+ const toEn=v=>String(v||'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+ const toBn=v=>String(v||'').replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[Number(d)]);
+ const pad=n=>String(n).padStart(2,'0');
+ const syncOne=orig=>{
+   const view=document.getElementById(orig.id+'__display'); if(!view)return;
+   const v=orig.value||'';
+   if(orig.type==='month'){const [y,m]=v.split('-');view.value=(y&&m)?toBn(m+'/'+y):'';}
+   else{const [y,m,d]=v.split('-');view.value=(y&&m&&d)?toBn(d+'/'+m+'/'+y):'';}
+ };
+ document.querySelectorAll('input[type="date"],input[type="month"]').forEach(orig=>{
+   const kind=orig.type,id=orig.id,view=document.createElement('input');
+   view.type='text';view.id=id+'__display';view.className='date-display-input';
+   view.inputMode='numeric';view.autocomplete='off';view.placeholder=kind==='month'?'মাস/বছর':'দিন/মাস/বছর';
+   view.setAttribute('aria-label',kind==='month'?'মাস/বছর':'তারিখ দিন/মাস/বছর');
+   orig.insertAdjacentElement('beforebegin',view);orig.style.display='none';orig.setAttribute('aria-hidden','true');orig.tabIndex=-1;syncOne(orig);
+   view.addEventListener('input',()=>{
+     const raw=toEn(view.value).replace(/[^0-9]/g,'');
+     if(kind==='month'){
+       const digits=raw.slice(0,6);view.value=toBn(digits.length>2?digits.slice(0,2)+'/'+digits.slice(2):digits);
+       if(digits.length===6){const m=Number(digits.slice(0,2)),y=digits.slice(2);if(m>=1&&m<=12){orig.value=y+'-'+pad(m);orig.dispatchEvent(new Event('change',{bubbles:true}));}}
+       else if(!digits.length){orig.value='';orig.dispatchEvent(new Event('change',{bubbles:true}));}
+     }else{
+       const digits=raw.slice(0,8);let shown=digits;
+       if(digits.length>2)shown=digits.slice(0,2)+'/'+digits.slice(2,4)+(digits.length>4?'/'+digits.slice(4):'');
+       view.value=toBn(shown);
+       if(digits.length===8){const d=Number(digits.slice(0,2)),m=Number(digits.slice(2,4)),y=Number(digits.slice(4)),dt=new Date(y,m-1,d);
+         if(y>=1900&&m>=1&&m<=12&&d>=1&&dt.getFullYear()===y&&dt.getMonth()===m-1&&dt.getDate()===d){orig.value=y+'-'+pad(m)+'-'+pad(d);orig.dispatchEvent(new Event('change',{bubbles:true}));}}
+       else if(!digits.length){orig.value='';orig.dispatchEvent(new Event('change',{bubbles:true}));}
+     }
+   });
+   view.addEventListener('blur',()=>syncOne(orig));
+ });
+ const oldDcNewDay=window.dcNewDay;
+ if(typeof oldDcNewDay==='function')window.dcNewDay=function(){oldDcNewDay();document.querySelectorAll('input[type="date"],input[type="month"]').forEach(syncOne)};
+ window.syncBanglaDateDisplays=()=>document.querySelectorAll('input[type="date"],input[type="month"]').forEach(syncOne);
+})();
+
+
+
+function togglePasswordVisibility(inputId,button){
+ const field=document.getElementById(inputId);
+ if(!field)return;
+ field.type=field.type==='password'?'text':'password';
+ button.setAttribute('aria-label',field.type==='text'?'পাসওয়ার্ড লুকান':'পাসওয়ার্ড দেখুন');
+ button.setAttribute('title',field.type==='text'?'পাসওয়ার্ড লুকান':'পাসওয়ার্ড দেখুন');
+}
+</script>
+</body></html>
